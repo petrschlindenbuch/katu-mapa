@@ -1,0 +1,1234 @@
+{
+ "stav": "2026-12-01",
+ "destinace": {
+  "island": {
+   "key": "island",
+   "nazev": "Island",
+   "region": "eu",
+   "lon": -18.6,
+   "lat": 64.9,
+   "zeme": [
+    "352"
+   ],
+   "popis": "Ledovce, sopky a vodopády na hranici polárního kruhu",
+   "zajezdy": [
+    {
+     "nazev": "Island - velký turistický a poznávací okruh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/island/island-velky-turisticky-a-poznavaci-okruh",
+     "foto": "img/407.jpg",
+     "terminy": [
+      {
+       "id": "891",
+       "od": "2027-06-14",
+       "do": "2027-06-25",
+       "noci": 11,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      },
+      {
+       "id": "892",
+       "od": "2027-07-05",
+       "do": "2027-07-16",
+       "noci": 11,
+       "cena": 75980,
+       "puvodni": 77980,
+       "volno": 5
+      }
+     ]
+    },
+    {
+     "nazev": "Island - náročnější trekking - Laugavegur",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/island/island-narocnejsi-trekking-laugavegur",
+     "foto": "img/408.jpg",
+     "terminy": [
+      {
+       "id": "893",
+       "od": "2027-06-27",
+       "do": "2027-07-04",
+       "noci": 7,
+       "cena": 59980,
+       "puvodni": 61980,
+       "volno": 15
+      }
+     ]
+    }
+   ],
+   "pripravujeme": [
+    {
+     "nazev": "Zimní Island za polární září",
+     "kdy": ""
+    }
+   ]
+  },
+  "lofoty": {
+   "key": "lofoty",
+   "nazev": "Lofoty a Vesterály",
+   "region": "eu",
+   "lon": 14.2,
+   "lat": 68.4,
+   "zeme": [
+    "578"
+   ],
+   "popis": "Turistika za polárním kruhem, kde v létě slunce nezapadá",
+   "zajezdy": [
+    {
+     "nazev": "Lofoty a Vesterály - turistika za polárním kruhem",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/norsko/lofoty-a-vesteraly/lofoty-a-vesteraly-turistika-za-polarnim-kruhem",
+     "foto": "img/425.jpg",
+     "terminy": [
+      {
+       "id": "936",
+       "od": "2027-07-29",
+       "do": "2027-08-08",
+       "noci": 10,
+       "cena": 69980,
+       "puvodni": 71980,
+       "volno": 12
+      },
+      {
+       "id": "935",
+       "od": "2027-08-12",
+       "do": "2027-08-22",
+       "noci": 10,
+       "cena": 69980,
+       "puvodni": 71980,
+       "volno": 14
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "skotsko": {
+   "key": "skotsko",
+   "nazev": "Skotsko",
+   "region": "eu",
+   "lon": -5.4,
+   "lat": 57.1,
+   "zeme": [
+    "826"
+   ],
+   "popis": "Vysočina, ostrov Skye a slavná West Highland Way",
+   "zajezdy": [
+    {
+     "nazev": "Ostrov Skye, západní vysočina a Edinburgh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/velka-britanie/skotsko/ostrov-skye-zapadni-vysocina-a-edinburgh-2",
+     "foto": "img/385.jpg",
+     "terminy": [
+      {
+       "id": "857",
+       "od": "2027-07-02",
+       "do": "2027-07-12",
+       "noci": 10,
+       "cena": 49980,
+       "puvodni": 51980,
+       "volno": 3
+      },
+      {
+       "id": "856",
+       "od": "2027-07-16",
+       "do": "2027-07-26",
+       "noci": 10,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      }
+     ]
+    },
+    {
+     "nazev": "West Highland Way",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/velka-britanie/skotsko/west-highland-way-2",
+     "foto": "img/386.jpg",
+     "terminy": [
+      {
+       "id": "858",
+       "od": "2027-07-15",
+       "do": "2027-07-25",
+       "noci": 10,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 10
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "madeira": {
+   "key": "madeira",
+   "nazev": "Madeira",
+   "region": "eu",
+   "lon": -16.95,
+   "lat": 32.75,
+   "zeme": [
+    "620"
+   ],
+   "popis": "Turistika ostrovem věčného jara po levádách",
+   "zajezdy": [
+    {
+     "nazev": "Madeira - poznávání a turistika ostrovem věčného jara (8 dní)",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/madeira/madeira-poznavani-a-turistika-ostrovem-vecneho-jara-8-dni",
+     "foto": "img/412.jpg",
+     "terminy": [
+      {
+       "id": "908",
+       "od": "2027-04-17",
+       "do": "2027-04-24",
+       "noci": 7,
+       "cena": 37980,
+       "puvodni": 39980,
+       "volno": 10
+      },
+      {
+       "id": "905",
+       "od": "2027-05-22",
+       "do": "2027-05-29",
+       "noci": 7,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 18
+      },
+      {
+       "id": "906",
+       "od": "2027-07-03",
+       "do": "2027-07-10",
+       "noci": 7,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 15
+      },
+      {
+       "id": "907",
+       "od": "2027-07-31",
+       "do": "2027-08-07",
+       "noci": 7,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 20
+      },
+      {
+       "id": "903",
+       "od": "2027-09-25",
+       "do": "2027-10-02",
+       "noci": 7,
+       "cena": 37980,
+       "puvodni": 39980,
+       "volno": 18
+      },
+      {
+       "id": "904",
+       "od": "2027-10-23",
+       "do": "2027-10-30",
+       "noci": 7,
+       "cena": 37980,
+       "puvodni": 39980,
+       "volno": 18
+      }
+     ]
+    },
+    {
+     "nazev": "MADEIRA - turistika ostrovem věčného jara (11 dní)",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/madeira/madeira-turistika-ostrovem-vecneho-jara",
+     "foto": "img/413.jpg",
+     "terminy": [
+      {
+       "id": "915",
+       "od": "2027-05-13",
+       "do": "2027-05-23",
+       "noci": 10,
+       "cena": 46980,
+       "puvodni": 48980,
+       "volno": 10
+      },
+      {
+       "id": "913",
+       "od": "2027-06-18",
+       "do": "2027-06-28",
+       "noci": 10,
+       "cena": 46980,
+       "puvodni": 48980,
+       "volno": 20
+      },
+      {
+       "id": "911",
+       "od": "2027-08-13",
+       "do": "2027-08-23",
+       "noci": 10,
+       "cena": 46980,
+       "puvodni": 48980,
+       "volno": 21
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "azory": {
+   "key": "azory",
+   "nazev": "Azorské ostrovy",
+   "region": "eu",
+   "lon": -27.5,
+   "lat": 38.4,
+   "zeme": [
+    "620"
+   ],
+   "popis": "Zelené sopečné ostrovy uprostřed Atlantiku",
+   "zajezdy": [
+    {
+     "nazev": "Azorské ostrovy - turistický a poznávací okruh (5 ostrovů)",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/azorske-ostrovy/azorske-ostrovy-turisticky-a-poznavaci-okruh-5-ostrovu",
+     "foto": "img/418.jpg",
+     "terminy": [
+      {
+       "id": "920",
+       "od": "2027-04-30",
+       "do": "2027-05-14",
+       "noci": 14,
+       "cena": 67980,
+       "puvodni": 69980,
+       "volno": 15
+      },
+      {
+       "id": "921",
+       "od": "2027-06-30",
+       "do": "2027-07-13",
+       "noci": 13,
+       "cena": 69980,
+       "puvodni": 71980,
+       "volno": 14
+      },
+      {
+       "id": "922",
+       "od": "2027-08-04",
+       "do": "2027-08-17",
+       "noci": 13,
+       "cena": 69980,
+       "puvodni": 71980,
+       "volno": 16
+      }
+     ]
+    },
+    {
+     "nazev": "Azorské ostrovy - malý okruh a Lisabon",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/azorske-ostrovy/azorske-ostrovy-maly-okruh-a-lisabon",
+     "foto": "img/419.jpg",
+     "terminy": [
+      {
+       "id": "923",
+       "od": "2027-05-21",
+       "do": "2027-05-30",
+       "noci": 9,
+       "cena": 46980,
+       "puvodni": 48980,
+       "volno": 16
+      }
+     ]
+    },
+    {
+     "nazev": "Azorské ostrovy - Terceira, Sao Miguel a Santa Maria - turistický a poznávací okruh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/azorske-ostrovy/azorske-ostrovy-terceira-sao-miguel-a-santa-maria-turisticky-a-poznavaci-okruh",
+     "foto": "img/420.jpg",
+     "terminy": [
+      {
+       "id": "924",
+       "od": "2027-06-09",
+       "do": "2027-06-18",
+       "noci": 9,
+       "cena": 48980,
+       "puvodni": 50980,
+       "volno": 9
+      },
+      {
+       "id": "925",
+       "od": "2027-07-14",
+       "do": "2027-07-23",
+       "noci": 9,
+       "cena": 49980,
+       "puvodni": 51980,
+       "volno": 8
+      },
+      {
+       "id": "926",
+       "od": "2027-09-22",
+       "do": "2027-10-01",
+       "noci": 9,
+       "cena": 48980,
+       "puvodni": 50980,
+       "volno": 16
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "rota": {
+   "key": "rota",
+   "nazev": "Rota Vicentina",
+   "region": "eu",
+   "lon": -8.8,
+   "lat": 37.5,
+   "zeme": [
+    "620"
+   ],
+   "popis": "Pěšky po útesech divokého jihu Portugalska",
+   "zajezdy": [
+    {
+     "nazev": "Rota Vicentina: turistika jižním Portugalskem",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/portugalsko/pevninske-portugalsko/rota-vicentina-turistika-jiznim-portugalskem",
+     "foto": "img/410.jpg",
+     "terminy": [
+      {
+       "id": "897",
+       "od": "2027-04-02",
+       "do": "2027-04-11",
+       "noci": 9,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 16
+      },
+      {
+       "id": "900",
+       "od": "2027-04-16",
+       "do": "2027-04-25",
+       "noci": 9,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 7
+      },
+      {
+       "id": "898",
+       "od": "2027-10-22",
+       "do": "2027-10-31",
+       "noci": 9,
+       "cena": 39980,
+       "puvodni": 41980,
+       "volno": 14
+      },
+      {
+       "id": "899",
+       "od": "2027-11-19",
+       "do": "2027-11-28",
+       "noci": 9,
+       "cena": 37980,
+       "puvodni": 39980,
+       "volno": 16
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "menorca": {
+   "key": "menorca",
+   "nazev": "Menorca",
+   "region": "eu",
+   "lon": 4.1,
+   "lat": 39.95,
+   "zeme": [
+    "724"
+   ],
+   "popis": "Turistika po pobřežní stezce Camí de Cavalls a koupání",
+   "zajezdy": [
+    {
+     "nazev": "Menorca - turistika, poznávání a koupání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/spanelsko/menorca/menorca-turistika-poznavani-a-koupani",
+     "foto": "img/417.jpg",
+     "terminy": [
+      {
+       "id": "919",
+       "od": "2027-09-22",
+       "do": "2027-10-02",
+       "noci": 10,
+       "cena": 46980,
+       "puvodni": 48980,
+       "volno": 20
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "korfu": {
+   "key": "korfu",
+   "nazev": "Korfu",
+   "region": "eu",
+   "lon": 19.85,
+   "lat": 39.6,
+   "zeme": [
+    "300"
+   ],
+   "popis": "Olivové háje a zátoky Jónského moře",
+   "zajezdy": [
+    {
+     "nazev": "Korfu - turistika v Jónském moři",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/recko/korfu/korfu-turistika-v-jonskem-mori",
+     "foto": "img/395.jpg",
+     "terminy": [
+      {
+       "id": "877",
+       "od": "2027-04-27",
+       "do": "2027-05-06",
+       "noci": 9,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      },
+      {
+       "id": "902",
+       "od": "2027-09-19",
+       "do": "2027-09-28",
+       "noci": 9,
+       "cena": 41980,
+       "puvodni": 43980,
+       "volno": 14
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "sicilie": {
+   "key": "sicilie",
+   "nazev": "Sicílie",
+   "region": "eu",
+   "lon": 14.2,
+   "lat": 37.6,
+   "zeme": [
+    "380"
+   ],
+   "popis": "Sopka Etna, antické památky a koupání",
+   "zajezdy": [
+    {
+     "nazev": "Sicílie - turistika, sopka Etna, památky a koupání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/italie/sicilie/sicilie-turistika-sopka-etna-pamatky-a-koupani",
+     "foto": "img/424.jpg",
+     "terminy": [
+      {
+       "id": "934",
+       "od": "2027-10-01",
+       "do": "2027-10-11",
+       "noci": 10,
+       "cena": 48980,
+       "puvodni": 50980,
+       "volno": 18
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "kypr": {
+   "key": "kypr",
+   "nazev": "Kypr",
+   "region": "eu",
+   "lon": 33.0,
+   "lat": 34.95,
+   "zeme": [
+    "196"
+   ],
+   "popis": "Pohoří Troodos, památky a teplé moře i v říjnu",
+   "zajezdy": [
+    {
+     "nazev": "Kypr - turistika, poznávání, koupání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/kypr/kypr-turistika-poznavani-koupani",
+     "foto": "img/426.jpg",
+     "terminy": [
+      {
+       "id": "937",
+       "od": "2027-10-23",
+       "do": "2027-10-30",
+       "noci": 7,
+       "cena": 37980,
+       "puvodni": null,
+       "volno": 20
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "gruzie": {
+   "key": "gruzie",
+   "nazev": "Gruzie",
+   "region": "svet",
+   "lon": 42.6,
+   "lat": 43.0,
+   "zeme": [
+    "268"
+   ],
+   "popis": "Svanetie pod Kavkazem a Černé moře, jezdíme tam už 10 let",
+   "zajezdy": [
+    {
+     "nazev": "Gruzie - turistická Svanetia a Černé moře",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/gruzie/gruzie-turisticka-svanetia-a-cerne-more-1",
+     "foto": "img/405.jpg",
+     "terminy": [
+      {
+       "id": "888",
+       "od": "2027-07-24",
+       "do": "2027-08-03",
+       "noci": 10,
+       "cena": 42980,
+       "puvodni": 44980,
+       "volno": 1
+      },
+      {
+       "id": "889",
+       "od": "2027-08-07",
+       "do": "2027-08-17",
+       "noci": 10,
+       "cena": 42980,
+       "puvodni": 44980,
+       "volno": 3
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "kapverdy": {
+   "key": "kapverdy",
+   "nazev": "Kapverdy",
+   "region": "svet",
+   "lon": -24.0,
+   "lat": 16.0,
+   "zeme": [
+    "132"
+   ],
+   "popis": "Sopečné ostrovy, horské stezky a kreolská pohoda",
+   "zajezdy": [
+    {
+     "nazev": "Kapverdy - velký turistický a poznávací okruh (5 ostrovů)",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/kapverdy/kapverdy-velky-turisticky-a-poznavaci-okruh-5-ostrovu",
+     "foto": "img/kv941.jpg",
+     "terminy": [
+      {
+       "id": "941",
+       "od": "2027-02-06",
+       "do": "2027-02-21",
+       "noci": 15,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "indie": {
+   "key": "indie",
+   "nazev": "Indie",
+   "region": "svet",
+   "lon": 75.0,
+   "lat": 13.0,
+   "zeme": [
+    "356"
+   ],
+   "popis": "Bombaj, Kerala a Goa – procházky, relax a poznávání",
+   "zajezdy": [
+    {
+     "nazev": "Jihozápadní Indie - Bombaj, Kerala, Goa - procházky, relax a poznávání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/indie/jihozapadni-indie-bombaj-goa-kerala-prochazky-relax-a-poznavani",
+     "foto": "img/389.jpg",
+     "terminy": [
+      {
+       "id": "864",
+       "od": "2027-01-17",
+       "do": "2027-01-28",
+       "noci": 10,
+       "cena": 71980,
+       "puvodni": null,
+       "volno": 2
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "nepal": {
+   "key": "nepal",
+   "nazev": "Nepál",
+   "region": "svet",
+   "lon": 84.3,
+   "lat": 28.4,
+   "zeme": [
+    "524"
+   ],
+   "popis": "Treky pod osmitisícovkami Himálaje",
+   "zajezdy": [
+    {
+     "nazev": "Nepál - trek Khopra Danda - lehčí turistika okolo dvou osmitisícovek",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/nepal/nepal-trek-khopra-danda-lehci-turistika-okolo-dvou-osmitisicovek",
+     "foto": "img/397.jpg",
+     "terminy": [
+      {
+       "id": "879",
+       "od": "2027-03-31",
+       "do": "2027-04-12",
+       "noci": 11,
+       "cena": 71980,
+       "puvodni": null,
+       "volno": 8
+      }
+     ]
+    },
+    {
+     "nazev": "Nepál - Manaslu trek",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/nepal/nepal-manaslu-trek",
+     "foto": "img/428.jpg",
+     "terminy": [
+      {
+       "id": "939",
+       "od": "2027-10-20",
+       "do": "2027-11-09",
+       "noci": 20,
+       "cena": 89980,
+       "puvodni": null,
+       "volno": 9
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "vietnam": {
+   "key": "vietnam",
+   "nazev": "Vietnam",
+   "region": "svet",
+   "lon": 106.5,
+   "lat": 16.5,
+   "zeme": [
+    "704"
+   ],
+   "popis": "Rýžová pole, zátoka Ha Long a vietnamská kuchyně",
+   "zajezdy": [
+    {
+     "nazev": "Vietnam - poznávání, lehká turistika, relax",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/vietnam/vietnam-poznavani-lehka-turistika-relax-1",
+     "foto": "img/403.jpg",
+     "terminy": [
+      {
+       "id": "886",
+       "od": "2027-03-05",
+       "do": "2027-03-21",
+       "noci": 16,
+       "cena": 81980,
+       "puvodni": null,
+       "volno": 1
+      },
+      {
+       "id": "896",
+       "od": "2027-10-20",
+       "do": "2027-11-05",
+       "noci": 16,
+       "cena": 79980,
+       "puvodni": 81980,
+       "volno": 1
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "nz": {
+   "key": "nz",
+   "nazev": "Nový Zéland",
+   "region": "svet",
+   "lon": 172.0,
+   "lat": -41.8,
+   "zeme": [
+    "554"
+   ],
+   "popis": "Fjordy, sopky a ledovce na konci světa",
+   "zajezdy": [
+    {
+     "nazev": "Nový Zéland - Velký okruh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/novy-zeland/novy-zeland-velky-okruh-2",
+     "foto": "img/392.jpg",
+     "terminy": [
+      {
+       "id": "873",
+       "od": "2027-02-18",
+       "do": "2027-03-12",
+       "noci": 20,
+       "cena": 149980,
+       "puvodni": null,
+       "volno": 10
+      },
+      {
+       "id": "874",
+       "od": "2027-11-19",
+       "do": "2027-12-11",
+       "noci": 20,
+       "cena": 149980,
+       "puvodni": null,
+       "volno": 10
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "dominikana": {
+   "key": "dominikana",
+   "nazev": "Dominikánská republika",
+   "region": "svet",
+   "lon": -70.3,
+   "lat": 18.8,
+   "zeme": [
+    "214"
+   ],
+   "popis": "Poznávání, lehká turistika a karibské pláže",
+   "zajezdy": [
+    {
+     "nazev": "Dominikánská republika - poznávání, lehká turistika, relax",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/dominikanska-republika/dominikanska-republika-poznavani-lehka-turistika-relax",
+     "foto": "img/393.jpg",
+     "terminy": [
+      {
+       "id": "875",
+       "od": "2027-02-02",
+       "do": "2027-02-14",
+       "noci": 11,
+       "cena": 71980,
+       "puvodni": null,
+       "volno": 4
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "karibik": {
+   "key": "karibik",
+   "nazev": "Karibik",
+   "region": "svet",
+   "lon": -61.3,
+   "lat": 15.5,
+   "zeme": [
+    "212"
+   ],
+   "popis": "Guadeloupe, Dominika a Martinik – deštné pralesy a sopky",
+   "zajezdy": [
+    {
+     "nazev": "KARIBIK - Guadeloupe, Dominika, Martinik",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/francie/martinik-a-guadeloupe/karibik-guadeloupe-dominika-martinik",
+     "foto": "img/411.jpg",
+     "terminy": [
+      {
+       "id": "901",
+       "od": "2027-02-25",
+       "do": "2027-03-12",
+       "noci": 14,
+       "cena": 99980,
+       "puvodni": 102980,
+       "volno": 9
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "usa": {
+   "key": "usa",
+   "nazev": "USA",
+   "region": "svet",
+   "lon": -111.0,
+   "lat": 40.0,
+   "zeme": [
+    "840"
+   ],
+   "popis": "Grand Canyon, Yellowstone a parky divokého západu",
+   "zajezdy": [
+    {
+     "nazev": "USA - Národní parky jihozápadu a Yellowstone 2027",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/usa/usa-narodni-parky-jihozapadu-a-yellowstone",
+     "foto": "img/402.jpg",
+     "terminy": [
+      {
+       "id": "882",
+       "od": "2027-05-11",
+       "do": "2027-05-30",
+       "noci": 18,
+       "cena": 105980,
+       "puvodni": 107980,
+       "volno": 3
+      },
+      {
+       "id": "883",
+       "od": "2027-09-21",
+       "do": "2027-10-10",
+       "noci": 18,
+       "cena": 105980,
+       "puvodni": 107980,
+       "volno": 1
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "havaj": {
+   "key": "havaj",
+   "nazev": "Havajské ostrovy",
+   "region": "svet",
+   "lon": -157.5,
+   "lat": 20.6,
+   "zeme": [],
+   "popis": "Čtyři ostrovy, sopky a kaňony v Tichém oceánu",
+   "zajezdy": [
+    {
+     "nazev": "Havajské ostrovy - velký okruh - 4 ostrovy",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/usa/havajske-ostrovy/havajske-ostrovy-velky-okruh-4-ostrovy",
+     "foto": "img/394.jpg",
+     "terminy": [
+      {
+       "id": "876",
+       "od": "2027-03-31",
+       "do": "2027-04-17",
+       "noci": 17,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      },
+      {
+       "id": "895",
+       "od": "2027-10-06",
+       "do": "2027-10-23",
+       "noci": 15,
+       "cena": 149980,
+       "puvodni": 154980,
+       "volno": 10
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "kanada": {
+   "key": "kanada",
+   "nazev": "Kanada",
+   "region": "svet",
+   "lon": -116.5,
+   "lat": 51.8,
+   "zeme": [
+    "124"
+   ],
+   "popis": "Turistika v národních parcích Skalistých hor",
+   "zajezdy": [
+    {
+     "nazev": "Kanada - turistika v národních parcích",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/kanada/kanada-turistika-v-narodnich-parcich",
+     "foto": "img/409.jpg",
+     "terminy": [
+      {
+       "id": "894",
+       "od": "2027-07-23",
+       "do": "2027-08-09",
+       "noci": 16,
+       "cena": 129980,
+       "puvodni": 134980,
+       "volno": 9
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "reunion": {
+   "key": "reunion",
+   "nazev": "Réunion a Mauricius",
+   "region": "svet",
+   "lon": 55.5,
+   "lat": -21.0,
+   "zeme": [
+    "480"
+   ],
+   "popis": "Sopečné kaldery a tropické pobřeží v Indickém oceánu",
+   "zajezdy": [
+    {
+     "nazev": "Réunion a Mauricius - turistický a poznávací okruh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/francie/reunion/reunion-a-mauricius-turisticky-a-poznavaci-okruh",
+     "foto": "img/396.jpg",
+     "terminy": [
+      {
+       "id": "878",
+       "od": "2027-05-14",
+       "do": "2027-05-29",
+       "noci": 13,
+       "cena": 89980,
+       "puvodni": 91980,
+       "volno": 10
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "brazilie": {
+   "key": "brazilie",
+   "nazev": "Brazílie",
+   "region": "svet",
+   "lon": -46.0,
+   "lat": -24.0,
+   "zeme": [
+    "076"
+   ],
+   "popis": "Rio de Janeiro a vodopády Iguaçu",
+   "zajezdy": [
+    {
+     "nazev": "Rio de Janeiro a vodopády Iguaçu",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/brazilie/rio-de-janeiro-a-vodopady-iguacu",
+     "foto": "img/404.jpg",
+     "terminy": [
+      {
+       "id": "887",
+       "od": "2027-04-07",
+       "do": "2027-04-15",
+       "noci": 7,
+       "cena": 68980,
+       "puvodni": 71980,
+       "volno": 6
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "patagonie": {
+   "key": "patagonie",
+   "nazev": "Patagonie",
+   "region": "svet",
+   "lon": -71.0,
+   "lat": -49.5,
+   "zeme": [
+    "032"
+   ],
+   "popis": "Fitz Roy, Torres del Paine a Ohňová země",
+   "zajezdy": [
+    {
+     "nazev": "Patagonie, Ohňová země, vodopády Iguaçu",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/argentina/patagonie/patagonie-ohnova-zeme-vodopady-iguacu-1",
+     "foto": "img/414.jpg",
+     "terminy": [
+      {
+       "id": "880",
+       "od": "2027-02-03",
+       "do": "2027-02-25",
+       "noci": 22,
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
+      },
+      {
+       "id": "916",
+       "od": "2028-02-02",
+       "do": "2028-02-24",
+       "noci": 20,
+       "cena": 164980,
+       "puvodni": null,
+       "volno": 9
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "kostarika": {
+   "key": "kostarika",
+   "nazev": "Kostarika a Panama",
+   "region": "svet",
+   "lon": -82.0,
+   "lat": 9.5,
+   "zeme": [
+    "188",
+    "591"
+   ],
+   "popis": "Národní parky, pralesy, rafting a dvě moře",
+   "zajezdy": [
+    {
+     "nazev": "Kostarika a Panama - národní parky, moře, rafting, procházky",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/kostarika/kostarika-a-panama-narodni-parky-more-rafting-prochazky",
+     "foto": "img/431.jpg",
+     "terminy": [
+      {
+       "id": "942",
+       "od": "2028-01-10",
+       "do": "2028-01-25",
+       "noci": 14,
+       "cena": 89980,
+       "puvodni": 91980,
+       "volno": 15
+      }
+     ]
+    }
+   ],
+   "pripravujeme": []
+  },
+  "oman": {
+   "key": "oman",
+   "nazev": "Omán",
+   "region": "svet",
+   "lon": 57.5,
+   "lat": 21.5,
+   "zeme": [
+    "512"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Omán",
+     "kdy": ""
+    }
+   ]
+  },
+  "jordansko": {
+   "key": "jordansko",
+   "nazev": "Jordánsko",
+   "region": "svet",
+   "lon": 36.0,
+   "lat": 30.8,
+   "zeme": [
+    "400"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Jordánsko",
+     "kdy": ""
+    }
+   ]
+  },
+  "andalusie": {
+   "key": "andalusie",
+   "nazev": "Andalusie",
+   "region": "eu",
+   "lon": -4.5,
+   "lat": 37.0,
+   "zeme": [
+    "724"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Andalusie",
+     "kdy": ""
+    }
+   ]
+  },
+  "albanie": {
+   "key": "albanie",
+   "nazev": "Albánie",
+   "region": "eu",
+   "lon": 20.0,
+   "lat": 41.2,
+   "zeme": [
+    "008"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Albánie – turistika balkánským skvostem",
+     "kdy": "červen 2027"
+    }
+   ]
+  },
+  "mallorca": {
+   "key": "mallorca",
+   "nazev": "Mallorca",
+   "region": "eu",
+   "lon": 2.95,
+   "lat": 39.62,
+   "zeme": [
+    "724"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Mallorca",
+     "kdy": ""
+    }
+   ]
+  },
+  "kanary": {
+   "key": "kanary",
+   "nazev": "Kanárské ostrovy",
+   "region": "eu",
+   "lon": -15.6,
+   "lat": 28.3,
+   "zeme": [
+    "724"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Kanárské ostrovy",
+     "kdy": ""
+    }
+   ]
+  },
+  "kreta": {
+   "key": "kreta",
+   "nazev": "Kréta",
+   "region": "eu",
+   "lon": 24.9,
+   "lat": 35.25,
+   "zeme": [
+    "300"
+   ],
+   "popis": "",
+   "zajezdy": [],
+   "pripravujeme": [
+    {
+     "nazev": "Kréta",
+     "kdy": ""
+    }
+   ]
+  }
+ }
+}

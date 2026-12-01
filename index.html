@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Všechny zájezdy CK KATU na rok 2027 na jedné mapě světa: termíny, ceny a poslední volná místa.">
+<meta property="og:title" content="Kam s námi v roce 2027 – CK KATU">
+<meta property="og:description" content="Všechny zájezdy CK KATU na rok 2027 na jedné mapě světa: termíny, ceny a poslední volná místa.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mapa.katu.cz/">
+<link rel="icon" href="img/logo.png">
+<style>
+/* základ, který na claude.ai dodává obal artefaktu */
+html { -webkit-text-size-adjust: 100% }
+body { margin: 0 }
+img { max-width: 100% }
+[hidden] { display: none !important }
+</style>
+<title>Atlas zájezdů KATU 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Motiv se řídí jen nastavením zařízení (prefers-color-scheme), motiv aplikace Claude (data-theme) se záměrně ignoruje – přání uživatele 1. 12. 2026 */
+/* Layout: plná šířka mapy (oceán jako papírová námořní mapa), boční panel / spodní šuplík, pod mapou kalendář termínů */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #142433;
+  --muted: #5b6b7a;
+  --line: #d9e0e7;
+  --brand: #1b5589;
+  --brand-ink: #ffffff;
+  --red: #990000;
+  --gold: #c8962e;
+  --ocean: #dfe8f0;
+  --land: #f7f9fb;
+  --land-line: #c3cfdb;
+  --land-on: #1b5589;
+  --land-plan: #8fb0cf;
+  --pin: #ffffff;
+  --chip: #eaf0f6;
+  --ok: #2f7d4f;
+  --font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 10px 30px rgba(20, 36, 51, .14);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0e1a26; --surface: #15263a; --ink: #e8eef4; --muted: #9db0c3; --line: #263b52; --brand: #5d9bd5; --brand-ink: #0e1a26;
+  --red: #ff7a6e; --gold: #e3b24f; --ocean: #0b1622; --land: #1a2c40; --land-line: #2b4560; --land-on: #3f7fbf; --land-plan: #2f557c;
+  --pin: #15263a; --chip: #1d324a; --ok: #6cc893; --shadow: 0 10px 30px rgba(0,0,0,.45); color-scheme: dark } }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.5 }
+a { color: var(--brand) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+header.top { padding-block: 22px 14px }
+.brandrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap }
+.logo { height: 44px; width: auto }
+.logo-dark { display: none }
+@media (prefers-color-scheme: dark) { :root .logo-light { display: none } :root .logo-dark { display: block } }
+.toplink { font-weight: 600; font-size: 15px; text-decoration: none }
+h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; margin: 18px 0 8px; text-wrap: balance }
+h1 span { color: var(--brand) }
+.lead { font-size: clamp(16px, 2vw, 19px); color: var(--muted); max-width: 62ch; margin: 0 }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 15px; color: var(--muted) }
+.facts b { color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; margin-right: 4px }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding-block: 14px }
+.months { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; min-width: 0; flex: 1 1 520px }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px var(--font); padding: 9px 13px; border-radius: 999px; cursor: pointer; white-space: nowrap; min-height: 40px }
+.chip[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand) }
+.chip:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.chip small { font-weight: 500; opacity: .75; margin-left: 4px }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface) }
+.seg button { border: 0; background: none; font: 600 14px var(--font); color: var(--ink); padding: 9px 14px; cursor: pointer; min-height: 40px }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink) }
+
+.mapbox { position: relative; border-radius: 18px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); height: min(68vh, 640px); min-height: 380px }
+#map { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab }
+#map:active { cursor: grabbing }
+.country { fill: var(--land); stroke: var(--land-line); stroke-width: .5; vector-effect: non-scaling-stroke }
+.country.on { fill: var(--land-on); fill-opacity: .82; cursor: pointer }
+.country.plan { fill: var(--land-plan); fill-opacity: .55 }
+.country.dim { fill-opacity: .28 }
+.sphere { fill: var(--ocean); stroke: var(--land-line); stroke-width: .8; vector-effect: non-scaling-stroke }
+.grat { fill: none; stroke: var(--land-line); stroke-opacity: .45; stroke-width: .5; vector-effect: non-scaling-stroke }
+.arc { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .75 }
+.arc.dim { opacity: .12 }
+.home circle { fill: var(--red) }
+.home text { font: 700 12px var(--font); fill: var(--red); paint-order: stroke; stroke: var(--ocean); stroke-width: 3px }
+.pin { cursor: pointer }
+.pin .ring { fill: var(--pin); stroke: var(--brand); stroke-width: 2.5 }
+.pin .num { font: 800 13px var(--font); fill: var(--brand); text-anchor: middle; dominant-baseline: central; pointer-events: none; font-variant-numeric: tabular-nums }
+.pin.cluster .ring { fill: var(--brand); stroke: var(--pin); stroke-width: 3 }
+.pin.cluster .num { fill: var(--brand-ink) }
+.pin.plan .ring { stroke-dasharray: 3 3; stroke: var(--muted) }
+.pin.plan .num { fill: var(--muted); font-size: 16px }
+.pin.hot .ring { stroke: var(--red) }
+.pin.active .ring { stroke: var(--gold); stroke-width: 4 }
+.pin .lbl { font: 700 12.5px var(--font); fill: var(--ink); paint-order: stroke; stroke: var(--ocean); stroke-width: 3.5px; pointer-events: none }
+.pin:hover .ring, .pin:focus .ring { stroke-width: 4 }
+.zpm { display: flex; gap: 8px } .zpm .mapbtn { width: 44px; text-align: center; font-size: 20px; padding: 6px 0 }
+.maphint { font-size: 13px; color: var(--muted); margin: 8px 2px 0 }
+.mapbtns { position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 8px }
+.mapbtn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 14px var(--font); padding: 9px 14px; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow); min-height: 42px; text-align: left }
+.legend { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; background: color-mix(in srgb, var(--surface) 88%, transparent); padding: 8px 12px; border-radius: 12px; font-size: 13px; color: var(--muted); max-width: calc(100% - 24px) }
+.legend span { white-space: nowrap }
+.legend-out { display: none; position: static; flex-wrap: wrap; gap: 6px 16px; margin: 10px 2px 0; font-size: 14px; color: var(--muted) }
+.legend-out span { white-space: nowrap }
+.legend-out i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; border: 2px solid var(--brand); background: var(--pin) }
+.legend-out i.h { border-color: var(--red) } .legend-out i.p { border-style: dashed; border-color: var(--muted) } .legend-out i.a { border: 0; background: var(--gold); height: 3px; width: 16px; border-radius: 2px; vertical-align: 3px }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; border: 2px solid var(--brand); background: var(--pin) }
+.legend i.h { border-color: var(--red) } .legend i.p { border-style: dashed; border-color: var(--muted) } .legend i.a { border: 0; background: var(--gold); height: 3px; width: 16px; border-radius: 2px; vertical-align: 3px }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 12px; box-shadow: var(--shadow); font-size: 14px; max-width: 260px; transform: translate(-50%, calc(-100% - 18px)); white-space: normal }
+.tip b { display: block }
+
+/* panel */
+.panel { position: absolute; top: 12px; right: 12px; bottom: 12px; width: min(430px, calc(100% - 24px)); background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); overflow-y: auto; overscroll-behavior: contain; z-index: 5 }
+.panel-head { position: sticky; top: 0; background: var(--surface); padding: 16px 18px 10px; border-bottom: 1px solid var(--line); z-index: 1 }
+.panel-head h2 { margin: 0 40px 2px 0; font-size: clamp(19px, 4.6vw, 24px); line-height: 1.15; font-weight: 800 }
+.panel-head p { margin: 0; color: var(--muted); font-size: 15px }
+.close { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer }
+.panel-body { padding: 14px 18px 20px; display: grid; gap: 18px }
+.trip { display: grid; gap: 10px }
+.trip img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 12px; background: var(--chip); max-width: 100% }
+.trip h3 { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; text-wrap: balance }
+.tripnote { margin: -4px 0 2px; color: var(--muted); font-size: 15px; line-height: 1.45 }
+.terms { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none }
+.term { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px 9px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center }
+.t-main { min-width: 0 }
+.t-main .len { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center }
+.t-side { display: grid; justify-items: end; gap: 6px }
+.t-full { grid-column: 1 / -1 }
+.cta.sm { padding: 6px 10px; min-height: 36px; font-size: 14px; border-radius: 8px }
+.back { all: unset; cursor: pointer; color: var(--brand); font-weight: 600; font-size: 14px; display: inline-block; margin: 0 40px 6px 0; padding: 4px 0 }
+.back:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.summary { margin-top: 6px !important; color: var(--ink) !important; font-weight: 600; font-size: 14px !important }
+.tripcards { display: grid; gap: 10px }
+.tripcard { display: grid; grid-template-columns: 84px minmax(0, 1fr) 16px; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 10px; font: inherit; cursor: pointer }
+.tripcard:hover { border-color: var(--brand) }
+.tripcard:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px }
+.tripcard img, .tripcard .ph { width: 84px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--chip) }
+.tc-body { display: grid; gap: 3px; min-width: 0 }
+.tc-body b { font-size: 15.5px; line-height: 1.3 }
+.tc-meta { color: var(--muted); font-size: 13.5px; line-height: 1.35 }
+.tc-body .badges { margin-top: 2px }
+.tc-go { font-size: 26px; color: var(--brand); line-height: 1 }
+.term.out { opacity: .72; background: var(--chip) }
+.term .when { font-weight: 700; font-variant-numeric: tabular-nums }
+.term .len { color: var(--muted); font-size: 14px; font-weight: 500 }
+.term .price { font-size: 15px; font-weight: 800; color: var(--brand); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+.term .price s { display: block; color: var(--muted); font-weight: 500; font-size: 13px }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; grid-column: 1 / -1 }
+.badge { font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--chip); color: var(--ink); letter-spacing: .02em }
+.badge.fm { background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--ink) }
+.badge.hot { background: color-mix(in srgb, var(--red) 14%, transparent); color: var(--red) }
+.badge.out { background: transparent; border: 1px solid var(--muted); color: var(--muted) }
+.cta { grid-column: 1 / -1; display: inline-flex; justify-content: center; align-items: center; gap: 6px; background: var(--brand); color: var(--brand-ink); text-decoration: none; font-weight: 700; padding: 10px 14px; border-radius: 10px; min-height: 44px }
+.cta.ghost { background: transparent; color: var(--brand); border: 1.5px solid var(--brand) }
+.choice { display: grid; gap: 2px; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 12px 14px; font: 500 15px var(--font); cursor: pointer; min-height: 48px }
+.choice b { font-size: 17px; font-weight: 700 }
+.choice span { color: var(--muted) }
+.choice:hover { border-color: var(--brand) }
+.plan-box { border: 1.5px dashed var(--line); border-radius: 12px; padding: 12px 14px; color: var(--muted) }
+.ask-note { grid-column: 1 / -1; margin-top: -2px }
+.plan-box .cta { margin-top: 10px; display: flex }
+.plan-box b { color: var(--ink); display: block }
+.note { font-size: 13px; color: var(--muted) }
+
+/* kalendář */
+section.cal { padding-block: 34px 10px }
+section.cal h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 4px; font-weight: 800 }
+section.cal > p { color: var(--muted); margin: 0 0 18px }
+.month { margin-top: 22px }
+.month h3 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 700 }
+.rows { display: grid; gap: 8px }
+.row { display: grid; grid-template-columns: 96px 104px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px 10px 10px }
+.row img { width: 96px; height: 64px; object-fit: cover; border-radius: 10px; background: var(--chip) }
+.row .date { font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; font-size: 15px }
+.row .date small { display: block; font-weight: 500; color: var(--muted); font-size: 13px }
+.row .what { min-width: 0 }
+.row .what b { display: block; line-height: 1.3 }
+.row .what span { color: var(--muted); font-size: 14px }
+.row .what button { all: unset; cursor: pointer; color: var(--brand); font-weight: 600; font-size: 14px }
+.row .right { display: grid; justify-items: end; gap: 6px }
+.row .price { font-weight: 800; color: var(--brand); white-space: nowrap; font-variant-numeric: tabular-nums }
+.row .price s { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px }
+.row .cta { padding: 8px 12px; min-height: 40px; font-size: 14px }
+.row.out { opacity: .75 }
+.empty { padding: 20px; background: var(--surface); border-radius: 14px; border: 1px dashed var(--line); color: var(--muted) }
+footer { padding-block: 34px 40px; color: var(--muted); font-size: 14px }
+footer .contact { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--ink); font-weight: 600; margin-bottom: 10px }
+
+@media (max-width: 760px) {
+  .mapbox { height: 55vh; min-height: 320px; border-radius: 14px }
+  .panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 70vh; border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(20,36,51,.25); padding-bottom: env(safe-area-inset-bottom, 0px) }
+  .mapbox .legend { display: none }
+  .legend-out { display: flex }
+  .row { grid-template-columns: 72px minmax(0, 1fr); padding: 10px }
+  .row img { width: 72px; height: 54px }
+  .row .date { grid-column: 2; grid-row: 1 }
+  .row img { grid-row: 1 / span 2 }
+  .row .what { grid-column: 2 }
+  .row .right { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: start; align-items: center }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow">
+      <a href="https://www.katu.cz/?utm_source=atlas2027&utm_medium=atlas&utm_campaign=atlas2027" aria-label="CK KATU – úvodní stránka"><img class="logo logo-light" src="img/logo.png" alt="cestovní kancelář KATU"><img class="logo logo-dark" src="img/logo_white.png" alt="cestovní kancelář KATU"></a>
+      <a class="toplink" href="https://www.katu.cz/turisticko-poznavaci?utm_source=atlas2027&utm_medium=atlas&utm_campaign=atlas2027">Všechny zájezdy na katu.cz →</a>
+    </div>
+    <h1>Kam s námi v roce <span>2027</span></h1>
+    <p class="lead">Celý rok na jedné mapě. Klikněte na místo, které vás láká, a uvidíte termíny a ceny. Létáme z Prahy v malých skupinách a program přizpůsobujeme lidem, kteří s námi jedou.</p>
+    <ul class="facts" id="facts"></ul>
+  </header>
+
+  <div class="controls">
+    <div class="months" id="months" role="group" aria-label="Měsíc odjezdu"></div>
+    <div class="seg" role="group" aria-label="Oblast">
+      <button type="button" id="r-all" aria-pressed="true">Celý svět</button>
+      <button type="button" id="r-eu" aria-pressed="false">Evropa</button>
+      <button type="button" id="r-svet" aria-pressed="false">Dál od Evropy</button>
+    </div>
+  </div>
+
+  <div class="mapbox" id="mapbox">
+    <svg id="map" role="img" aria-label="Mapa světa s destinacemi CK KATU v roce 2027"></svg>
+    <div class="mapbtns">
+      <button class="mapbtn" type="button" id="z-world">Celý svět</button>
+      <button class="mapbtn" type="button" id="z-eu">Evropa zblízka</button>
+      <div class="zpm"><button class="mapbtn" type="button" id="z-in" aria-label="Přiblížit">+</button><button class="mapbtn" type="button" id="z-out" aria-label="Oddálit">−</button></div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span><i></i>počet termínů</span><span><i class="h"></i>poslední místa</span><span><i class="p"></i>připravujeme</span><span><i class="a"></i>let z Prahy</span>
+    </div>
+    <div class="tip" id="tip" hidden></div>
+    <aside class="panel" id="panel" hidden aria-live="polite"></aside>
+  </div>
+  <div class="legend-out" aria-hidden="true"><span><i></i>počet termínů</span><span><i class="h"></i>poslední místa</span><span><i class="p"></i>připravujeme</span><span><i class="a"></i>let z Prahy</span></div>
+  <p class="maphint">Mapu posunete tažením, přiblížíte tlačítky +/− (na telefonu i roztažením dvěma prsty). Stránku rolujte mimo mapu. <a href="#kalendar">Přeskočit na seznam termínů ↓</a></p>
+
+  <section class="cal" id="kalendar">
+    <h2>Všechny termíny 2027 a začátek 2028</h2>
+    <p id="cal-sub">Seřazené podle data odjezdu. Filtr měsíce a oblasti nahoře platí i tady.</p>
+    <div id="cal"></div>
+  </section>
+
+  <footer>
+    <div class="contact"><span>katu@katu.cz</span><span>+420 724 104 083</span><span>po–pá 9:00–17:00</span></div>
+    <p id="stav"></p>
+    <p>Ceny jsou „od“ za osobu. Aktuální cenu, volná místa a podmínky najdete vždy u termínu na katu.cz. Mapa: Natural Earth (public domain), hranice jsou orientační.</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script>
+(async function () {
+const UTM = 'utm_source=atlas2027&utm_medium=atlas&utm_campaign=atlas2027';
+// veřejný formulář Freelo (dotazy z mapy -> úkol v to-do listu „Dotazy z mapy 2027“); prázdné = tlačítko se neukazuje
+const FORM_URL = 'https://www.freelo.io/form/51fbd8df9ed79d730b0fe3dd69ba8f79';
+const askHtml = what => FORM_URL ? `<a class="cta ghost ask" href="${FORM_URL}" target="_blank" rel="noopener">Poslat dotaz →</a><div class="note ask-note">Do formuláře uveďte: ${esc(what)}</div>` : '';
+const PRAHA = [14.42, 50.08];
+const MON = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
+const MON3 = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
+const [data, world, world110] = await Promise.all([fetch('data.json').then(r => r.json()), fetch('countries-50m.json').then(r => r.json()), fetch('countries-110m.json').then(r => r.json())]);
+const D = Object.values(data.destinace);
+const state = { month: null, region: 'all', open: null };
+
+// ---------- pomocné ----------
+const kc = n => n.toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč';
+const dt = s => { const [y, m, d] = s.split('-').map(Number); return { y, m, d } };
+function range(od, dd) {
+  const a = dt(od), b = dt(dd);
+  if (a.y !== b.y) return `${a.d}. ${a.m}. ${a.y} – ${b.d}. ${b.m}. ${b.y}`;
+  if (a.m === b.m) return `${a.d}.–${b.d}. ${b.m}. ${b.y}`;
+  return `${a.d}. ${a.m}. – ${b.d}. ${b.m}. ${b.y}`;
+}
+const days = t => (Math.round((Date.parse(t.do) - Date.parse(t.od)) / 864e5) + 1) + ' dní';
+function seats(t) {
+  if (t.vyprodano) return { cls: 'out', txt: 'vyprodáno' };
+  if (t.volno != null && t.volno <= 4 && t.volno > 0) return { cls: 'hot', txt: t.volno === 1 ? 'poslední místo' : `poslední ${t.volno} místa` };
+  return null;
+}
+const termUrl = (z, t, kde) => (t.vyprodano ? `${z.url}?${UTM}` : `${z.url}?idTerminu=${t.id}&${UTM}`) + `&utm_content=${kde}-${t.id}`;
+const monthKey = t => { const a = dt(t.od); return a.y > 2027 ? 'y' + a.y : a.m };
+const regionOk = d => state.region === 'all' || d.region === state.region;
+const termOk = (d, t) => regionOk(d) && (state.month == null || monthKey(t) === state.month);
+function visibleTerms(d) { const r = []; d.zajezdy.forEach(z => z.terminy.forEach(t => { if (termOk(d, t)) r.push({ z, t }) })); return r }
+const isPlanOnly = d => d.zajezdy.length === 0;
+const showPlan = d => regionOk(d) && state.month == null && d.pripravujeme.length > 0;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- fakta ----------
+const allTerms = D.flatMap(d => d.zajezdy.flatMap(z => z.terminy));
+const t27 = allTerms.filter(t => t.od < '2028');
+const nDest = D.filter(d => d.zajezdy.length).length;
+document.getElementById('facts').innerHTML =
+  `<li><b>${nDest}</b>míst na mapě</li><li><b>${t27.length}</b>odjezdů v roce 2027</li><li><b>6–22</b>lidí ve skupině</li><li><b>${D.reduce((a, d) => a + d.pripravujeme.length, 0)}</b>zájezdů připravujeme</li>`;
+const [sy, sm, sd] = data.stav.split('-').map(Number);
+document.getElementById('stav').textContent = `Stav termínů, cen a volných míst k ${sd}. ${sm}. ${sy}.`;
+
+// ---------- měsíce ----------
+const monthsEl = document.getElementById('months');
+const counts = {}; allTerms.forEach(t => { const k = monthKey(t); counts[k] = (counts[k] || 0) + 1 });
+const mItems = [{ k: null, l: 'Celý rok' }, ...MON3.map((l, i) => ({ k: i + 1, l })), ...Object.keys(counts).filter(k => String(k).startsWith('y')).map(k => ({ k, l: k.slice(1) }))];
+mItems.forEach(it => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.id = 'm-' + (it.k ?? 'all');
+  b.innerHTML = it.l + (it.k != null ? `<small>${counts[it.k] || 0}</small>` : '');
+  if (it.k != null) b.title = (typeof it.k === 'number' ? MON[it.k - 1] + ' 2027' : 'rok ' + it.l) + ` – ${counts[it.k] || 0} termínů`;
+  b.setAttribute('aria-pressed', it.k == null ? 'true' : 'false');
+  b.onclick = () => { state.month = it.k; monthsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b ? 'true' : 'false')); refresh() };
+  monthsEl.appendChild(b);
+});
+[['r-all', 'all'], ['r-eu', 'eu'], ['r-svet', 'svet']].forEach(([id, r]) => {
+  document.getElementById(id).onclick = e => { state.region = r; document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b === e.currentTarget ? 'true' : 'false')); refresh(); if (r === 'eu') zoomTo(EU, true); else if (r === 'svet') zoomTo(WORLD, true) };
+});
+
+// ---------- mapa ----------
+const box = document.getElementById('mapbox'), svg = d3.select('#map');
+let W = box.clientWidth, H = box.clientHeight;
+const projection = d3.geoEqualEarth();
+const path = d3.geoPath(projection);
+const countries = topojson.feature(world, world.objects.countries);
+countries.features = countries.features.filter(f => f.id !== '010');
+// hrubší obrysy (110m) se kreslí jen během tažení, aby otáčení bylo plynulé i na telefonu
+const lowRes = new Map(topojson.feature(world110, world110.objects.countries).features.map(f => [f.id, f]));
+const sphereFit = { type: 'Feature', geometry: { type: 'MultiPoint', coordinates: [[-178, -56], [180, 76], [-178, 76], [180, -56]] } };
+function fit() { W = box.clientWidth; H = box.clientHeight; svg.attr('viewBox', `0 0 ${W} ${H}`); const r = projection.rotate(); projection.rotate([0, 0]); projection.fitExtent([[10, 10], [W - 10, H - 10]], sphereFit); projection.rotate(r) }
+fit();
+const g = svg.append('g');
+const gGrat = g.append('path').attr('class', 'grat');
+const gCountries = g.append('g');
+const gArcs = g.append('g');
+const gHome = svg.append('g').attr('class', 'home');
+const gPins = svg.append('g');
+const isoOn = new Map(); D.forEach(d => d.zeme.forEach(i => { const p = isoOn.get(i) || []; p.push(d); isoOn.set(i, p) }));
+const cSel = gCountries.selectAll('path').data(countries.features).join('path').attr('class', 'country')
+  .on('click', (e, f) => { const ds = isoOn.get(f.id); if (ds) { const vis = ds.filter(d => visibleTerms(d).length || showPlan(d)); if (vis.length === 1) openDest(vis[0].key); else if (vis.length) zoomCluster({ m: vis.map(d => ({ d })) }) } });
+const sphere = { type: 'Sphere' };
+const gSphere = g.insert('path', ':first-child').attr('class', 'sphere');
+let WW = 1;  // šířka celé mapy v px při k = 1
+function drawGeo(fast) {
+  gSphere.attr('d', path(sphere));
+  gGrat.attr('d', path(d3.geoGraticule10()));
+  cSel.attr('d', f => { if (!fast) return path(f); const l = lowRes.get(f.id); return l ? path(l) : null });
+  drawArcs();
+}
+let arcSel;
+function drawArcs() {
+  arcSel = gArcs.selectAll('path').data(D, d => d.key).join('path').attr('class', 'arc')
+    .attr('d', d => path({ type: 'LineString', coordinates: [PRAHA, [d.lon, d.lat]] }));
+}
+drawGeo();
+let T = d3.zoomIdentity;
+const KMAX = 30;
+// Posun do stran = otáčení zeměkoule (projection.rotate), nahoru a dolů běžný posun omezený okrajem mapy.
+// Vodorovná složka transformace d3.zoom se převádí na zeměpisnou délku: na rovníku to odpovídá posunu o stejný počet px.
+const X0 = k => W / 2 * (1 - k);                           // mapa je vodorovně vždy na středu
+const lonOf = t => (t.x - X0(t.k)) / (t.k * WW) * 360;     // otočení v ° pro danou transformaci
+const xOf = (lambda, k) => X0(k) + lambda / 360 * k * WW;  // a zpět
+let curRot = 0, raf = 0, dragging = false;
+function applyView(fast) {
+  const lambda = ((lonOf(T) + 180) % 360 + 360) % 360 - 180;
+  if (Math.abs(lambda - curRot) > 0.01 || !fast) { curRot = lambda; projection.rotate([lambda, 0]); drawGeo(fast) }
+  g.attr('transform', `translate(${X0(T.k)},${T.y}) scale(${T.k})`);
+  drawPins();
+}
+const disp = p => [X0(T.k) + T.k * p[0], T.y + T.k * p[1]];
+const zoom = d3.zoom().scaleExtent([1, KMAX]).filter(e => e.type === 'wheel' ? (e.ctrlKey || e.metaKey) : e.type.startsWith('touch') ? true : !e.button)
+  .on('start', () => { dragging = true })
+  .on('zoom', e => { T = e.transform; hideTip(); if (!raf) raf = requestAnimationFrame(() => { raf = 0; applyView(true) }) })
+  .on('end', () => { dragging = false; cancelAnimationFrame(raf); raf = 0; applyView(false) });
+// do stran bez omezení (otáčí se), nahoru a dolů jen po okraj mapy
+// svisle jen v rozsahu 78° s. š. – 58° j. š.; nejmenší přiblížení je takové, aby mapa vyplnila výšku rámečku (na telefonu tak nikdy nevznikne prázdné místo)
+let kMin = 1, Y0 = 0, Y1 = 1;
+const setExtent = () => { const b = path.bounds(sphere); WW = b[1][0] - b[0][0]; Y0 = projection([0, 78])[1]; Y1 = projection([0, -58])[1]; kMin = Math.max(1, (H - 8) / (Y1 - Y0)); zoom.scaleExtent([kMin, KMAX]).extent([[0, 0], [W, H]]).translateExtent([[-1e9, Y0], [1e9, Y1]]) };
+setExtent();
+svg.call(zoom).on('dblclick.zoom', null);
+const homeView = k => d3.zoomIdentity.translate(xOf(-10, k), H / 2 - k * (Y0 + Y1) / 2).scale(k);  // střed na 10° v. d. (Evropa)
+const WORLD = [[-170, -56], [180, 76]], EU = [[-30, 26.5], [46, 71]];
+// pohled na střed (lon, lat) s přiblížením k: zeměkoule se otočí tak, aby lon byla uprostřed
+function viewAt(lon, cyRot0Fn, k) {
+  const keep = projection.rotate(); projection.rotate([-lon, 0]);
+  const cy = cyRot0Fn(); projection.rotate(keep);
+  return d3.zoomIdentity.translate(xOf(-lon, k), H / 2 - k * cy).scale(k);
+}
+// d3.zoom hlídá okraje jen při tažení; programové přiblížení (tlačítka, shluky) je proto nutné omezit ručně
+const clampT = t => zoom.constrain()(t, [[0, 0], [W, H]], zoom.translateExtent());
+function go(t, anim) { t = clampT(t); (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches ? svg.transition().duration(750) : svg).call(zoom.transform, t) }
+function zoomTo([[x0, y0], [x1, y1]], anim) {
+  const clon = (x0 + x1) / 2;
+  const keep = projection.rotate(); projection.rotate([-clon, 0]);
+  const pts = [[x0, y0], [x1, y1], [x0, y1], [x1, y0], [clon, y0], [clon, y1]].map(p => projection(p));
+  projection.rotate(keep);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const k = Math.max(kMin, Math.min(KMAX, 0.92 / Math.max((Math.max(...xs) - Math.min(...xs)) / W, (Math.max(...ys) - Math.min(...ys)) / H)));
+  const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  go(d3.zoomIdentity.translate(xOf(-clon, k), H / 2 - k * cy).scale(k), anim);
+}
+document.getElementById('z-world').onclick = () => zoomTo(WORLD, true);
+document.getElementById('z-eu').onclick = () => zoomTo(EU, true);
+document.getElementById('z-in').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.6);
+document.getElementById('z-out').onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
+
+// shluky v pixelech obrazovky
+function drawPins() {
+  const pts = [];
+  D.forEach(d => {
+    const vt = visibleTerms(d), plan = showPlan(d);
+    if (!vt.length && !plan) return;
+    const [x, y] = disp(projection([d.lon, d.lat]));
+    const hot = vt.some(({ t }) => { const s = seats(t); return s && s.cls === 'hot' });
+    pts.push({ d, x, y, n: vt.length, plan: !vt.length, hot });
+  });
+  const R = 36, groups = [];
+  pts.sort((a, b) => b.n - a.n).forEach(p => {
+    const g0 = groups.find(gr => Math.hypot(gr.x - p.x, gr.y - p.y) < R);
+    if (g0) { g0.m.push(p); g0.x = d3.mean(g0.m, q => q.x); g0.y = d3.mean(g0.m, q => q.y) } else groups.push({ x: p.x, y: p.y, m: [p] });
+  });
+  const [hx, hy] = disp(projection(PRAHA));
+  gHome.selectAll('*').remove();
+  gHome.append('circle').attr('cx', hx).attr('cy', hy).attr('r', 4.5);
+  if (T.k > 2.2) gHome.append('text').attr('x', hx + 8).attr('y', hy + 4).text('Praha');
+  const showLbl = T.k >= 2.4 || W > 900;
+  const sel = gPins.selectAll('g.pin').data(groups, gr => gr.m.map(p => p.d.key).sort().join('|'));
+  sel.exit().remove();
+  const ent = sel.enter().append('g').attr('class', 'pin').attr('tabindex', 0).attr('role', 'button');
+  ent.append('circle').attr('class', 'ring'); ent.append('text').attr('class', 'num'); ent.append('text').attr('class', 'lbl');
+  const all = ent.merge(sel);
+  all.each(function (gr) {
+    const el = d3.select(this), cl = gr.m.length > 1, n = d3.sum(gr.m, p => p.n), only = gr.m[0];
+    const r = cl ? 17 + Math.min(8, gr.m.length) : (only.plan ? 13 : 12 + Math.min(6, only.n));
+    el.attr('transform', `translate(${gr.x},${gr.y})`)
+      .classed('cluster', cl).classed('plan', !cl && only.plan).classed('hot', !cl && only.hot)
+      .classed('active', !cl && state.open === only.d.key)
+      .attr('aria-label', cl ? `${gr.m.length} míst: ${gr.m.map(p => p.d.nazev).join(', ')}` : `${only.d.nazev}${only.plan ? ', připravujeme' : `, ${n} termínů`}`);
+    el.select('.ring').attr('r', r);
+    el.select('.num').text(cl ? n || '+' : (only.plan ? '+' : n));
+    const lbl = el.select('.lbl');
+    if (!cl && showLbl) {
+      const left = gr.x > W - 160;
+      lbl.text(only.d.nazev).attr('x', left ? -(r + 6) : r + 6).attr('y', 4).attr('text-anchor', left ? 'end' : 'start');
+    } else if (cl && showLbl && T.k < 2.4) {
+      lbl.text(clusterName(gr)).attr('x', r + 6).attr('y', 4).attr('text-anchor', 'start');
+    } else lbl.text('');
+  });
+  // popisky bez překryvů: pořadí podle počtu termínů, popisek se vynechá, když by kolidoval
+  const boxes = groups.map(gr => { const r = gr.m.length > 1 ? 17 + Math.min(8, gr.m.length) : 12 + Math.min(6, gr.m[0].n); return [gr.x - r, gr.y - r, gr.x + r, gr.y + r] });
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  const order = all.nodes().map(n => ({ n, gr: d3.select(n).datum() })).sort((a, b) => d3.sum(b.gr.m, p => p.n) - d3.sum(a.gr.m, p => p.n));
+  const kept = [];
+  order.forEach(({ n, gr }) => {
+    const t = d3.select(n).select('.lbl'); const txt = t.text(); if (!txt) return;
+    const w = txt.length * 7.4 + 4, x = +t.attr('x'), end = t.attr('text-anchor') === 'end';
+    const b = end ? [gr.x + x - w, gr.y - 9, gr.x + x, gr.y + 9] : [gr.x + x, gr.y - 9, gr.x + x + w, gr.y + 9];
+    const own = boxes[groups.indexOf(gr)];
+    if (b[0] < 4 || b[2] > W - 4 || kept.some(k => hit(k, b)) || boxes.some(k => k !== own && hit(k, b))) t.text(''); else kept.push(b);
+  });
+  all.on('click', (e, gr) => { e.stopPropagation(); if (gr.m.length > 1) zoomCluster(gr); else openDest(gr.m[0].d.key) })
+    .on('keydown', (e, gr) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); gr.m.length > 1 ? zoomCluster(gr) : openDest(gr.m[0].d.key) } })
+    .on('mouseenter', (e, gr) => showTip(gr)).on('mouseleave', hideTip);
+}
+function clusterName(gr) {
+  const ks = gr.m.map(p => p.d.key);
+  if (ks.every(k => ['madeira', 'azory', 'rota', 'andalusie', 'kanary'].includes(k))) return 'Pyrenejský poloostrov a Atlantik';
+  if (ks.every(k => D.find(d => d.key === k).region === 'eu')) return 'Evropa';
+  if (ks.includes('karibik') || ks.includes('dominikana')) return 'Karibik';
+  return gr.m.map(p => p.d.nazev).slice(0, 2).join(', ') + (gr.m.length > 2 ? '…' : '');
+}
+// shluk: přiblížit tak, aby se místa rozdělila; když to přiblížení nedovolí, nabídnout výběr v panelu
+function zoomCluster(gr) {
+  const P = gr.m.map(p => projection([p.d.lon, p.d.lat]));
+  let dmin = Infinity;
+  for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) dmin = Math.min(dmin, Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]));
+  const need = dmin > 0 ? 48 / dmin : Infinity;
+  const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
+  const span = Math.max((d3.max(xs) - d3.min(xs)) / (W * .7), (d3.max(ys) - d3.min(ys)) / (H * .7), 1e-9);
+  // 1) když se místa ještě dají víc přiblížit tak, aby byla všechna vidět, přiblížit na ně;
+  // 2) když už jsou vidět, ale pořád splývají, přiblížit natolik, aby se rozdělila;
+  // 3) když to nejde ani na maximální přiblížení, nabídnout výběr
+  const kb = Math.min(KMAX, 1 / span);
+  let k;
+  if (kb > T.k * 1.3) k = kb;
+  else if (need * 1.1 <= KMAX && need * 1.1 > T.k * 1.05) k = need * 1.1;
+  else { openChoice(gr); return }
+  const lons = gr.m.map(p => p.d.lon), lats = gr.m.map(p => p.d.lat);
+  const clon = (d3.min(lons) + d3.max(lons)) / 2, clat = (d3.min(lats) + d3.max(lats)) / 2;
+  go(viewAt(clon, () => projection([clon, clat])[1], k), true);
+}
+function openChoice(gr) {
+  state.open = null;
+  panel.innerHTML = `<div class="panel-head"><h2>Vyberte místo</h2><p>Tady jsou místa blízko u sebe</p>
+    <button class="close" type="button" id="p-close" aria-label="Zavřít">×</button></div>
+    <div class="panel-body">${gr.m.map(p => { const n = visibleTerms(p.d).length;
+      return `<button type="button" class="choice" data-k="${p.d.key}"><b>${esc(p.d.nazev)}</b><span>${n ? `${n} ${n === 1 ? 'termín' : n < 5 ? 'termíny' : 'termínů'}` : 'připravujeme'}${p.d.popis ? ' · ' + esc(p.d.popis) : ''}</span></button>` }).join('')}</div>`;
+  panel.hidden = false; panel.scrollTop = 0;
+  document.getElementById('p-close').onclick = closePanel;
+  panel.querySelectorAll('.choice').forEach(b => b.onclick = () => openDest(b.dataset.k));
+}
+const tip = document.getElementById('tip');
+function showTip(gr) {
+  if (matchMedia('(hover: none)').matches) return;
+  if (gr.m.length > 1) tip.innerHTML = `<b>${gr.m.map(p => esc(p.d.nazev)).join(' · ')}</b>Klikněte pro přiblížení`;
+  else {
+    const d = gr.m[0].d, vt = visibleTerms(d).filter(x => !x.t.vyprodano).sort((a, b) => a.t.od < b.t.od ? -1 : 1);
+    const min = d3.min(vt, x => x.t.cena);
+    tip.innerHTML = gr.m[0].plan ? `<b>${esc(d.nazev)}</b>Připravujeme` :
+      `<b>${esc(d.nazev)}</b>${gr.m[0].n} ${gr.m[0].n === 1 ? 'termín' : gr.m[0].n < 5 ? 'termíny' : 'termínů'}${vt.length ? ` · nejbližší ${range(vt[0].t.od, vt[0].t.do)}` : ''}${min ? `<br>od ${kc(min)}` : ''}`;
+  }
+  tip.style.left = gr.x + 'px'; tip.style.top = gr.y + 'px'; tip.hidden = false;
+}
+function hideTip() { tip.hidden = true }
+
+// ---------- panel ----------
+const panel = document.getElementById('panel');
+// termín na jednom řádku: vlevo datum, délka a štítky, vpravo cena a tlačítko
+function termHtml(z, t) {
+  const s = seats(t);
+  const badges = [t.puvodni && !t.vyprodano ? '<span class="badge fm">first minute</span>' : '', s ? `<span class="badge ${s.cls}">${s.txt}</span>` : ''].join('');
+  const side = t.vyprodano
+    ? `<a class="cta sm ghost" href="${termUrl(z, t, 'mapa')}" target="_blank" rel="noopener">Zájezd →</a>`
+    : `<div class="price">${t.puvodni ? `<s>${kc(t.puvodni)}</s>` : ''}od ${kc(t.cena)}</div><a class="cta sm" href="${termUrl(z, t, 'mapa')}" target="_blank" rel="noopener">Detail termínu →</a>`;
+  return `<li class="term${t.vyprodano ? ' out' : ''}">
+    <div class="t-main"><div class="when">${range(t.od, t.do)}</div><div class="len">${days(t)}${badges ? ' ' + badges : ''}</div></div>
+    <div class="t-side">${side}</div>
+    ${t.vyprodano ? `<div class="note t-full">Termín je vyprodaný. ${FORM_URL ? 'Zeptejte se, jestli se neuvolnilo místo.' : 'Napište nám na katu@katu.cz, jestli se neuvolnilo místo.'}</div>${askHtml(z.nazev + ', ' + range(t.od, t.do))}` : ''}
+  </li>`;
+}
+const plural = (n, a, b, c) => n === 1 ? a : n < 5 ? b : c;
+// karta zájezdu v přehledu místa
+function tripCard(z, ts, i) {
+  const open = ts.filter(t => !t.vyprodano);
+  const lens = ts.map(t => Math.round((Date.parse(t.do) - Date.parse(t.od)) / 864e5) + 1);
+  const len = Math.min(...lens) === Math.max(...lens) ? `${lens[0]} dní` : `${Math.min(...lens)}–${Math.max(...lens)} dní`;
+  const min = open.length ? Math.min(...open.map(t => t.cena)) : null;
+  const hot = open.some(t => { const s = seats(t); return s && s.cls === 'hot' });
+  const fm = open.some(t => t.puvodni);
+  const next = open[0];
+  return `<button type="button" class="tripcard" data-i="${i}">
+    ${z.foto ? `<img src="${z.foto}" alt="" loading="lazy">` : '<span class="ph"></span>'}
+    <span class="tc-body"><b>${esc(z.nazev)}</b>
+      <span class="tc-meta">${len} · ${ts.length} ${plural(ts.length, 'termín', 'termíny', 'termínů')}${min ? ` · od ${kc(min)}` : ''}</span>
+      <span class="tc-meta">${next ? `nejbližší ${range(next.od, next.do)}` : 'vše vyprodáno'}</span>
+      ${hot || fm || !open.length ? `<span class="badges">${hot ? '<span class="badge hot">poslední místa</span>' : ''}${fm ? '<span class="badge fm">first minute</span>' : ''}${!open.length ? '<span class="badge out">vyprodáno</span>' : ''}</span>` : ''}
+    </span><span class="tc-go" aria-hidden="true">›</span></button>`;
+}
+function openDest(key, fromHash, tripName) {
+  const d = data.destinace[key]; if (!d) return;
+  if (state.open !== key) state.trip = null;
+  state.open = key;
+  if (tripName !== undefined) state.trip = tripName;
+  const zs = d.zajezdy.map(z => ({ z, ts: z.terminy.filter(t => termOk(d, t)) })).filter(x => x.ts.length);
+  const total = d.zajezdy.reduce((a, z) => a + z.terminy.length, 0), shown = zs.reduce((a, x) => a + x.ts.length, 0), hidden = total - shown;
+  const one = zs.length === 1 ? zs[0] : zs.find(x => x.z.nazev === state.trip);
+  const plans = d.pripravujeme.map(p => `<div class="plan-box"><b>Připravujeme: ${esc(p.nazev)}</b>${p.kdy ? esc(p.kdy) + '. ' : ''}Termín a cenu zveřejníme na katu.cz. Chcete vědět první? ${FORM_URL ? 'Pošlete nám dotaz.' : 'Napište nám na katu@katu.cz.'}${askHtml(p.nazev)}</div>`).join('');
+  const hiddenNote = hidden ? `<p class="note">Další ${hidden} ${plural(hidden, 'termín je skrytý', 'termíny jsou skryté', 'termínů je skrytých')} filtrem měsíce. <button type="button" class="chip" id="p-all">Ukázat celý rok</button></p>` : '';
+  const openT = zs.flatMap(x => x.ts).filter(t => !t.vyprodano);
+  const summary = zs.length ? `${zs.length} ${plural(zs.length, 'zájezd', 'zájezdy', 'zájezdů')} · ${shown} ${plural(shown, 'termín', 'termíny', 'termínů')}${openT.length ? ` · od ${kc(Math.min(...openT.map(t => t.cena)))}` : ''}` : '';
+  let head, body;
+  if (one) {
+    const back = zs.length > 1 ? `<button type="button" class="back" id="p-back">‹ Všechny zájezdy: ${esc(d.nazev)}</button>` : '';
+    head = `${back}<h2>${esc(zs.length > 1 ? one.z.nazev : d.nazev)}</h2><p>${esc(zs.length > 1 ? `${one.ts.length} ${plural(one.ts.length, 'termín', 'termíny', 'termínů')}` : (d.popis || ''))}</p>`;
+    body = `<article class="trip">${one.z.foto ? `<img src="${one.z.foto}" alt="" loading="lazy">` : ''}${zs.length > 1 ? '' : `<h3>${esc(one.z.nazev)}</h3>`}${one.z.popis ? `<p class="tripnote">${esc(one.z.popis)}</p>` : ''}<ul class="terms">${one.ts.map(t => termHtml(one.z, t)).join('')}</ul></article>${hiddenNote}${zs.length > 1 ? '' : plans}`;
+  } else {
+    head = `<h2>${esc(d.nazev)}</h2><p>${esc(d.popis || 'Připravujeme')}</p>${summary ? `<p class="summary">${summary}</p>` : ''}`;
+    body = `${zs.length ? `<div class="tripcards">${zs.map(({ z, ts }, i) => tripCard(z, ts, i)).join('')}</div>` : ''}${hiddenNote}${plans}`;
+  }
+  panel.innerHTML = `<div class="panel-head">${head}<button class="close" type="button" id="p-close" aria-label="Zavřít">×</button></div><div class="panel-body">${body}</div>`;
+  panel.hidden = false; panel.scrollTop = 0;
+  document.getElementById('p-close').onclick = closePanel;
+  const pb = document.getElementById('p-back'); if (pb) pb.onclick = () => openDest(key, true, null);
+  panel.querySelectorAll('.tripcard').forEach(b => b.onclick = () => openDest(key, true, zs[+b.dataset.i].z.nazev));
+  const pa = document.getElementById('p-all'); if (pa) pa.onclick = () => { document.getElementById('m-all').click(); openDest(key, true) };
+  if (!fromHash && location.hash !== '#' + key) history.replaceState(null, '', '#' + key);
+  drawPins(); highlight();
+}
+function closePanel() { panel.hidden = true; state.open = null; state.trip = null; history.replaceState(null, '', location.pathname + location.search); drawPins(); highlight() }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) closePanel() });
+svg.on('click', e => { if (e.target === svg.node() && !panel.hidden) closePanel() });
+
+function highlight() {
+  const vis = new Set(D.filter(d => visibleTerms(d).length).map(d => d.key));
+  const plan = new Set(D.filter(showPlan).map(d => d.key));
+  cSel.attr('class', f => {
+    const ds = isoOn.get(f.id) || []; if (!ds.length) return 'country';
+    if (ds.some(d => vis.has(d.key))) return 'country on' + (state.open && !ds.some(d => d.key === state.open) ? ' dim' : '');
+    if (ds.some(d => plan.has(d.key))) return 'country plan';
+    return 'country';
+  });
+  arcSel.attr('class', d => 'arc' + ((vis.has(d.key) || plan.has(d.key)) && (!state.open || state.open === d.key) ? '' : ' dim'))
+    .attr('display', d => vis.has(d.key) || plan.has(d.key) ? null : 'none');
+}
+
+// ---------- kalendář ----------
+function renderCal() {
+  const rows = [];
+  D.forEach(d => d.zajezdy.forEach(z => z.terminy.forEach(t => { if (termOk(d, t)) rows.push({ d, z, t }) })));
+  rows.sort((a, b) => a.t.od < b.t.od ? -1 : a.t.od > b.t.od ? 1 : 0);
+  const by = new Map(); rows.forEach(r => { const a = dt(r.t.od); const k = a.y + '-' + a.m; if (!by.has(k)) by.set(k, []); by.get(k).push(r) });
+  const cal = document.getElementById('cal');
+  if (!rows.length) { cal.innerHTML = '<div class="empty">V tomto výběru nemáme žádný termín. Zkuste jiný měsíc nebo celý svět.</div>'; return }
+  cal.innerHTML = [...by].map(([k, rs]) => { const [y, m] = k.split('-').map(Number); return `<div class="month"><h3>${MON[m - 1]} ${y}</h3><div class="rows">${rs.map(({ d, z, t }) => {
+    const s = seats(t);
+    return `<div class="row${t.vyprodano ? ' out' : ''}">${z.foto ? `<img src="${z.foto}" alt="" loading="lazy">` : '<span></span>'}
+      <div class="date">${range(t.od, t.do).replace(/ (\d{4})$/, '')}<small>${days(t)}</small></div>
+      <div class="what"><b>${esc(z.nazev)}</b><button type="button" data-k="${d.key}" data-t="${esc(z.nazev)}">${esc(d.nazev)} na mapě</button></div>
+      <div class="right">${t.vyprodano ? '<span class="badge out">vyprodáno</span>' : `<div class="price">${t.puvodni ? `<s>${kc(t.puvodni)}</s>` : ''}od ${kc(t.cena)}</div>`}
+        ${s && s.cls === 'hot' ? `<span class="badge hot">${s.txt}</span>` : t.puvodni && !t.vyprodano ? '<span class="badge fm">first minute</span>' : ''}
+        <a class="cta${t.vyprodano ? ' ghost' : ''}" href="${termUrl(z, t, 'seznam')}" target="_blank" rel="noopener">${t.vyprodano ? 'Prohlédnout' : 'Detail a objednávka'} →</a></div></div>` }).join('')}</div></div>` }).join('');
+  cal.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => { document.getElementById('mapbox').scrollIntoView({ behavior: 'smooth', block: 'start' }); openDest(b.dataset.k, false, b.dataset.t) });
+}
+
+function refresh() { drawPins(); highlight(); renderCal(); if (state.open) openDest(state.open, true) }
+
+// úvodní animace oblouků
+function introArcs() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  arcSel.each(function (d, i) {
+    const L = this.getTotalLength();
+    d3.select(this).attr('stroke-dasharray', `${L} ${L}`).attr('stroke-dashoffset', L)
+      .transition().delay(200 + i * 45).duration(1100).ease(d3.easeCubicOut).attr('stroke-dashoffset', 0)
+      .on('end', function () { d3.select(this).attr('stroke-dasharray', null) });
+  });
+}
+new ResizeObserver(() => { const w = box.clientWidth, h = box.clientHeight; if (Math.abs(w - W) > 2 || Math.abs(h - H) > 2) { fit(); setExtent(); const k = Math.max(T.k, kMin); svg.call(zoom.transform, clampT(d3.zoomIdentity.translate(xOf(curRot, k), T.y / T.k * k).scale(k))); applyView(false); highlight() } }).observe(box);
+
+svg.call(zoom.transform, clampT(homeView(kMin)));
+refresh();
+introArcs();
+function fromHash() { const k = location.hash.slice(1); if (k && data.destinace[k]) openDest(k, true) }
+window.addEventListener('hashchange', fromHash);
+if (location.hash.length > 1) { const k = location.hash.slice(1); if (data.destinace[k] && data.destinace[k].region === 'eu') zoomTo(EU, false); fromHash() }
+})();
+</script>
+</body>
+</html>
