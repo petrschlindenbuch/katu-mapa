@@ -1,0 +1,150 @@
+"""Obnova dat mapy zájezdů CK KATU (data.json + fotky).
+
+Zdroje (jen čtení):
+  - XML export zájezdů STOVKY přes API katu.cz (klíč v proměnné prostředí STOVKA_KEY),
+  - volná místa z veřejné stránky rezervace na katu.cz (atribut max u počtu osob).
+Vyprodané termíny export vynechává: termín, který byl v minulých datech a z exportu zmizel,
+se ponechá jako „vyprodáno“ (dokud neproběhne). Rezervace ani osobní údaje se nestahují.
+
+Použití: STOVKA_KEY=... python3 tools/update_data.py [složka webu, výchozí = kořen repozitáře]
+"""
+import io, json, os, re, sys, time, urllib.request, xml.etree.ElementTree as ET
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from mapa_config import DEST, DEST_MATCH, PLAN, TRIP_POPIS, FIRST_DAY
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KEY = os.environ.get('STOVKA_KEY', '').strip()
+if not KEY:
+    sys.exit('Chybí STOVKA_KEY (tajemství v GitHubu nebo proměnná prostředí).')
+TODAY = datetime.now(ZoneInfo('Europe/Prague')).strftime('%Y-%m-%d')
+UA = {'User-Agent': 'katu-mapa-obnova/1.0'}
+
+
+def get(url, headers=None, timeout=60):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def dt(s):
+    return datetime.strptime(s.replace(' ', ''), '%d.%m.%Y').strftime('%Y-%m-%d')
+
+
+def dest_of(name):
+    n = name.lower()
+    for k, keys in DEST_MATCH:
+        if any(s in n for s in keys):
+            return k
+    return None
+
+
+def free_seats(term_id):
+    for attempt in range(3):
+        try:
+            h = get(f'https://www.katu.cz/Rezervace?IdTerminu={term_id}&iframe=false', timeout=30).decode('utf-8', 'ignore')
+        except Exception:
+            time.sleep(2)
+            continue
+        m = re.search(r'id="pocetOsob_Dospeli"[^>]*max="(\d+)"', h)
+        if m:
+            return int(m.group(1))
+        time.sleep(2)
+    return None
+
+
+def save_photo(url, path):
+    from PIL import Image
+    im = Image.open(io.BytesIO(get(url))).convert('RGB')
+    im.thumbnail((900, 900))
+    im.save(path, 'JPEG', quality=72, optimize=True, progressive=True)
+
+
+# --- export ---
+xml = get('https://www.katu.cz/api/v1/DataXML/GetZajezdyXML?format=stovka', {'X-Api-Key': KEY}, timeout=120)
+root = ET.fromstring(xml)
+trips, warn = {}, []
+for z in root.iter('zajezd'):
+    name = (z.findtext('nazev') or '').strip()
+    img = z.find('hotel/image')
+    page, terms = None, []
+    for t in z.findall('termin'):
+        url = t.findtext('url') or ''
+        if url.startswith('http'):
+            page = url.split('?')[0]
+        od = dt(t.attrib['od'])
+        if od < FIRST_DAY or od < TODAY:
+            continue
+        cena = int(t.findtext('cenaod') or 0)
+        puv = int(t.findtext('puvodnicena') or cena)
+        terms.append(dict(id=t.attrib['IDterminu'], od=od, do=dt(t.attrib['do']), noci=int(t.attrib['pocet_noci']),
+                          cena=cena, puvodni=puv if puv > cena else None, volno=None))
+    if not terms:
+        continue
+    if not page:  # zájezd ještě nemá stránku na webu (např. Albánie) -> zatím jen „připravujeme“
+        warn.append(f'bez stránky na webu: {name}')
+        continue
+    key = dest_of(name)
+    if not key:
+        warn.append(f'neznámá destinace, vynecháno: {name}')
+        continue
+    trips[name] = dict(nazev=name, dest=key, url=page, img=img.attrib['src'] if img is not None else None,
+                       zid=z.attrib['IDzajezdu'], terminy=terms)
+
+for tr in trips.values():
+    for t in tr['terminy']:
+        t['volno'] = free_seats(t['id'])
+        time.sleep(0.3)
+
+# --- vyprodané: termíny z minulých dat, které z exportu zmizely ---
+prev_path = os.path.join(ROOT, 'data.json')
+prev = json.load(open(prev_path, encoding='utf-8')) if os.path.exists(prev_path) else {'destinace': {}}
+known = {t['id'] for tr in trips.values() for t in tr['terminy']}
+newly_sold = []
+for dkey, d in prev.get('destinace', {}).items():
+    for z in d.get('zajezdy', []):
+        for t in z.get('terminy', []):
+            if t['id'] in known or t['od'] < TODAY:
+                continue
+            tr = trips.get(z['nazev'])
+            if tr is None:
+                tr = trips[z['nazev']] = dict(nazev=z['nazev'], dest=dkey, url=z['url'], img=None, foto=z.get('foto'), terminy=[])
+            if not t.get('vyprodano'):
+                newly_sold.append(f"{z['nazev']} {t['od']}")
+            tr['terminy'].append(dict(id=t['id'], od=t['od'], do=t['do'], noci=t['noci'], cena=None, puvodni=None, volno=0, vyprodano=True))
+
+# --- výstup ---
+os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
+out = {'stav': TODAY, 'destinace': {}}
+for k, (lab, reg, ll, iso, tag) in DEST.items():
+    out['destinace'][k] = dict(key=k, nazev=lab, region=reg, lon=ll[0], lat=ll[1], zeme=iso, popis=tag, zajezdy=[], pripravujeme=[])
+for tr in trips.values():
+    foto = tr.get('foto')
+    if tr.get('zid') and tr.get('img'):
+        foto = f"img/{tr['zid']}.jpg"
+        if not os.path.exists(os.path.join(ROOT, foto)):
+            try:
+                save_photo(tr['img'], os.path.join(ROOT, foto))
+            except Exception as e:
+                warn.append(f'fotka se nestáhla ({tr["nazev"]}): {e}')
+                foto = None
+    popis = next((v for k, v in TRIP_POPIS.items() if tr['nazev'].startswith(k)), '')
+    out['destinace'][tr['dest']]['zajezdy'].append(dict(nazev=tr['nazev'], popis=popis, url=tr['url'], foto=foto,
+                                                         terminy=sorted(tr['terminy'], key=lambda t: t['od'])))
+published = ' | '.join(tr['nazev'].lower() for tr in trips.values())
+for k, name, kdy, match in PLAN:
+    if match and match in published:
+        continue  # zájezd už je na webu, „připravujeme“ se skryje samo
+    out['destinace'][k]['pripravujeme'].append(dict(nazev=name, kdy=kdy))
+for v in out['destinace'].values():
+    v['zajezdy'].sort(key=lambda z: z['terminy'][0]['od'])
+
+json.dump(out, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+n_terms = sum(len(tr['terminy']) for tr in trips.values())
+print(f'Stav {TODAY}: {len(trips)} zájezdů, {n_terms} termínů.')
+for w in newly_sold:
+    print('NOVĚ VYPRODÁNO (nebo zmizelo z exportu):', w)
+for w in warn:
+    print('POZOR:', w)

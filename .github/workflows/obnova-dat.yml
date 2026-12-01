@@ -1,0 +1,37 @@
+name: Obnova dat mapy
+
+# každé ráno kolem 5:30 (zimní čas) / 6:30 (letní čas); jde spustit i ručně v záložce Actions
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: obnova-dat
+  cancel-in-progress: false
+
+jobs:
+  obnova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==10.4.0
+      - name: Stáhnout termíny, ceny a volná místa
+        env:
+          STOVKA_KEY: ${{ secrets.STOVKA_KEY }}
+        run: python tools/update_data.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Uložit změny
+        run: |
+          git config user.name "katu-mapa-obnova"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json img
+          if git diff --cached --quiet; then echo "Beze změny."; exit 0; fi
+          git commit -m "Obnova dat $(TZ=Europe/Prague date +%Y-%m-%d)"
+          git push
