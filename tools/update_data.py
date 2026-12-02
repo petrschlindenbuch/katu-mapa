@@ -87,7 +87,8 @@ xml = get('https://www.katu.cz/zajezdyxml/data.xml?' + urllib.parse.urlencode({'
 if not xml.lstrip().startswith(b'<?xml') and b'<zajezdy' not in xml[:500]:
     sys.exit('XML export nevrátil data (špatné heslo, nebo vyčerpaný limit 24 stažení za den).')
 root = ET.fromstring(xml)
-trips, warn, auto_plan = {}, [], []
+trips, warn, auto_plan, alerts = {}, [], [], []
+exported_ids = set()  # všechny budoucí termíny v exportu, i u zájezdů, které se na mapu nedostaly
 for z in root.iter('zajezd'):
     name = (z.findtext('nazev') or '').strip()
     img = z.find('hotel/image')
@@ -105,16 +106,17 @@ for z in root.iter('zajezd'):
                           cena=cena, puvodni=puv if puv > cena else None, volno=None))
     if not terms:
         continue
+    exported_ids.update(t['id'] for t in terms)
     if not page:  # zájezd má termín v exportu, ale ještě nemá stránku na webu (např. Albánie) -> „připravujeme“
         key = dest_of(name)
         if key:
             auto_plan.append(dict(dest=key, nazev=name, kdy=months_label(sorted(t['od'] for t in terms))))
         else:
-            warn.append(f'připravovaný zájezd v neznámé destinaci, vynechán: {name}')
+            alerts.append(f'Připravovaný zájezd „{name}“ je v destinaci, kterou mapa nezná, na mapě není. Napiš Claudovi, ať destinaci doplní do tools/mapa_config.py.')
         continue
     key = dest_of(name)
     if not key:
-        warn.append(f'neznámá destinace, vynecháno: {name}')
+        alerts.append(f'Zájezd „{name}“ je v destinaci, kterou mapa nezná, na mapě není. Napiš Claudovi, ať destinaci doplní do tools/mapa_config.py.')
         continue
     trips[name] = dict(nazev=name, dest=key, url=page, img=img.attrib['src'] if img is not None else None,
                        zid=z.attrib['IDzajezdu'], terminy=terms)
@@ -127,7 +129,7 @@ for tr in trips.values():
 # --- vyprodané: termíny z minulých dat, které z exportu zmizely ---
 prev_path = os.path.join(ROOT, 'data.json')
 prev = json.load(open(prev_path, encoding='utf-8')) if os.path.exists(prev_path) else {'destinace': {}}
-known = {t['id'] for tr in trips.values() for t in tr['terminy']}
+known = exported_ids  # termín, který je v exportu, není vyprodaný, i když zájezd na mapě chybí
 newly_sold = []
 for dkey, d in prev.get('destinace', {}).items():
     for z in d.get('zajezdy', []):
@@ -178,5 +180,11 @@ n_terms = sum(len(tr['terminy']) for tr in trips.values())
 print(f'Stav {TODAY}: {len(trips)} zájezdů, {n_terms} termínů.')
 for w in newly_sold:
     print('NOVĚ VYPRODÁNO (nebo zmizelo z exportu):', w)
+# upozornění, kvůli kterým má běh skončit jako neúspěšný (GitHub pak pošle e-mail); data se přesto uloží
+alerts_path = os.environ.get('ALERTS_FILE')
+if alerts_path:
+    open(alerts_path, 'w', encoding='utf-8').write('\n'.join(alerts))
+for a in alerts:
+    print('UPOZORNĚNÍ:', a)
 for w in warn:
     print('POZOR:', w)

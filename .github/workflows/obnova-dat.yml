@@ -26,6 +26,7 @@ jobs:
       - name: Stáhnout termíny, ceny a volná místa
         env:
           STOVKA_XML_KEY: ${{ secrets.STOVKA_XML_KEY }}
+          ALERTS_FILE: ${{ runner.temp }}/upozorneni.txt
         shell: bash  # s pipefail: chyba skriptu musí shodit běh, i když výstup jde přes tee
         run: python tools/update_data.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Uložit změny
@@ -36,3 +37,13 @@ jobs:
           if git diff --cached --quiet; then echo "Beze změny."; exit 0; fi
           git commit -m "Obnova dat $(TZ=Europe/Prague date +%Y-%m-%d)"
           git push
+      - name: Upozornění (běh skončí červeně a GitHub pošle e-mail)
+        env:
+          ALERTS_FILE: ${{ runner.temp }}/upozorneni.txt
+        run: |
+          if [ -s "$ALERTS_FILE" ]; then
+            { echo "## ⚠️ Je potřeba zásah"; echo; sed 's/^/- /' "$ALERTS_FILE"; echo; echo "Data mapy se přesto obnovila."; } >> "$GITHUB_STEP_SUMMARY"
+            cat "$ALERTS_FILE"
+            exit 1
+          fi
+          echo "Bez upozornění."
