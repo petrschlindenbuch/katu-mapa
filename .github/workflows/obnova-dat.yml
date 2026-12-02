@@ -26,6 +26,7 @@ jobs:
       - name: Stáhnout termíny, ceny a volná místa
         env:
           STOVKA_XML_KEY: ${{ secrets.STOVKA_XML_KEY }}
+        shell: bash  # s pipefail: chyba skriptu musí shodit běh, i když výstup jde přes tee
         run: python tools/update_data.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Uložit změny
         run: |
