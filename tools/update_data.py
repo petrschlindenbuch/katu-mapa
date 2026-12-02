@@ -1,14 +1,15 @@
 """Obnova dat mapy zájezdů CK KATU (data.json + fotky).
 
 Zdroje (jen čtení):
-  - XML export zájezdů STOVKY přes API katu.cz (klíč v proměnné prostředí STOVKA_KEY),
+  - XML export zájezdů STOVKY (katu.cz/zajezdyxml/data.xml, heslo samostatného subjektu „GitHub“
+    s povoleným jen XML exportem, proměnná prostředí STOVKA_XML_KEY),
   - volná místa z veřejné stránky rezervace na katu.cz (atribut max u počtu osob).
 Vyprodané termíny export vynechává: termín, který byl v minulých datech a z exportu zmizel,
 se ponechá jako „vyprodáno“ (dokud neproběhne). Rezervace ani osobní údaje se nestahují.
 
-Použití: STOVKA_KEY=... python3 tools/update_data.py [složka webu, výchozí = kořen repozitáře]
+Použití: STOVKA_XML_KEY=... python3 tools/update_data.py [složka webu, výchozí = kořen repozitáře]
 """
-import io, json, os, re, sys, time, urllib.request, xml.etree.ElementTree as ET
+import io, json, os, re, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -16,9 +17,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mapa_config import DEST, DEST_MATCH, PLAN, TRIP_POPIS, FIRST_DAY
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KEY = os.environ.get('STOVKA_KEY', '').strip()
+KEY = os.environ.get('STOVKA_XML_KEY', '').strip()
 if not KEY:
-    sys.exit('Chybí STOVKA_KEY (tajemství v GitHubu nebo proměnná prostředí).')
+    sys.exit('Chybí STOVKA_XML_KEY (tajemství v GitHubu nebo proměnná prostředí).')
 TODAY = datetime.now(ZoneInfo('Europe/Prague')).strftime('%Y-%m-%d')
 UA = {'User-Agent': 'katu-mapa-obnova/1.0'}
 
@@ -63,7 +64,10 @@ def save_photo(url, path):
 
 
 # --- export ---
-xml = get('https://www.katu.cz/api/v1/DataXML/GetZajezdyXML?format=stovka', {'X-Api-Key': KEY}, timeout=120)
+# heslo jde v adrese (tak to STOVKA u XML exportu chce); adresa se nikde nevypisuje
+xml = get('https://www.katu.cz/zajezdyxml/data.xml?' + urllib.parse.urlencode({'pass': KEY, 'format': 'stovka'}), timeout=120)
+if not xml.lstrip().startswith(b'<?xml') and b'<zajezdy' not in xml[:500]:
+    sys.exit('XML export nevrátil data (špatné heslo, nebo vyčerpaný limit 24 stažení za den).')
 root = ET.fromstring(xml)
 trips, warn = {}, []
 for z in root.iter('zajezd'):

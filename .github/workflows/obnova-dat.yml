@@ -25,7 +25,7 @@ jobs:
       - run: pip install pillow==10.4.0
       - name: Stáhnout termíny, ceny a volná místa
         env:
-          STOVKA_KEY: ${{ secrets.STOVKA_KEY }}
+          STOVKA_XML_KEY: ${{ secrets.STOVKA_XML_KEY }}
         run: python tools/update_data.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Uložit změny
         run: |
