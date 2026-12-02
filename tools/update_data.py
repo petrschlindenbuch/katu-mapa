@@ -34,6 +34,24 @@ def dt(s):
     return datetime.strptime(s.replace(' ', ''), '%d.%m.%Y').strftime('%Y-%m-%d')
 
 
+MESICE = ['leden', 'únor', 'březen', 'duben', 'květen', 'červen', 'červenec', 'srpen', 'září', 'říjen', 'listopad', 'prosinec']
+
+
+def months_label(dates):
+    """Orientační doba z termínů: „červen 2027“, „červen a září 2027“, „prosinec 2027 a leden 2028“."""
+    seen = []
+    for d in dates:
+        ym = (int(d[:4]), int(d[5:7]))
+        if ym not in seen:
+            seen.append(ym)
+    seen = seen[:3]
+    if len({y for y, _ in seen}) == 1:
+        names = [MESICE[m - 1] for _, m in seen]
+        return (', '.join(names[:-1]) + ' a ' + names[-1] if len(names) > 1 else names[0]) + f' {seen[0][0]}'
+    parts = [f'{MESICE[m - 1]} {y}' for y, m in seen]
+    return ', '.join(parts[:-1]) + ' a ' + parts[-1]
+
+
 def dest_of(name):
     n = name.lower()
     for k, keys in DEST_MATCH:
@@ -69,7 +87,7 @@ xml = get('https://www.katu.cz/zajezdyxml/data.xml?' + urllib.parse.urlencode({'
 if not xml.lstrip().startswith(b'<?xml') and b'<zajezdy' not in xml[:500]:
     sys.exit('XML export nevrátil data (špatné heslo, nebo vyčerpaný limit 24 stažení za den).')
 root = ET.fromstring(xml)
-trips, warn = {}, []
+trips, warn, auto_plan = {}, [], []
 for z in root.iter('zajezd'):
     name = (z.findtext('nazev') or '').strip()
     img = z.find('hotel/image')
@@ -87,8 +105,12 @@ for z in root.iter('zajezd'):
                           cena=cena, puvodni=puv if puv > cena else None, volno=None))
     if not terms:
         continue
-    if not page:  # zájezd ještě nemá stránku na webu (např. Albánie) -> zatím jen „připravujeme“
-        warn.append(f'bez stránky na webu: {name}')
+    if not page:  # zájezd má termín v exportu, ale ještě nemá stránku na webu (např. Albánie) -> „připravujeme“
+        key = dest_of(name)
+        if key:
+            auto_plan.append(dict(dest=key, nazev=name, kdy=months_label(sorted(t['od'] for t in terms))))
+        else:
+            warn.append(f'připravovaný zájezd v neznámé destinaci, vynechán: {name}')
         continue
     key = dest_of(name)
     if not key:
@@ -138,8 +160,14 @@ for tr in trips.values():
     out['destinace'][tr['dest']]['zajezdy'].append(dict(nazev=tr['nazev'], popis=popis, url=tr['url'], foto=foto,
                                                          terminy=sorted(tr['terminy'], key=lambda t: t['od'])))
 published = ' | '.join(tr['nazev'].lower() for tr in trips.values())
+# automaticky: zájezdy s termínem v exportu, ale bez stránky na webu (bez ceny, jen orientační měsíc)
+for p in auto_plan:
+    out['destinace'][p['dest']]['pripravujeme'].append(dict(nazev=p['nazev'], kdy=p['kdy']))
+    print('PŘIPRAVUJEME (z exportu):', p['nazev'], '–', p['kdy'])
+covered = published + ' | ' + ' | '.join(p['nazev'].lower() for p in auto_plan)
+# ručně psané (mapa_config.PLAN): jen dokud zájezd není v exportu ani na webu
 for k, name, kdy, match in PLAN:
-    if match and match in published:
+    if match and match in covered:
         continue  # zájezd už je na webu, „připravujeme“ se skryje samo
     out['destinace'][k]['pripravujeme'].append(dict(nazev=name, kdy=kdy))
 for v in out['destinace'].values():
