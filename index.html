@@ -358,7 +358,7 @@ const askHtml = what => FORM_URL ? `<a class="cta ghost ask" href="${FORM_URL}" 
 const PRAHA = [14.42, 50.08];
 const MON = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
 const MON3 = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
-const [data, world, world110] = await Promise.all([fetch('data.json').then(r => r.json()), fetch('countries-50m.json').then(r => r.json()), fetch('countries-110m.json').then(r => r.json())]);
+const [data, world, world110] = await Promise.all([fetch('data.json', { cache: 'no-cache' }).then(r => r.json()), fetch('countries-50m.json').then(r => r.json()), fetch('countries-110m.json').then(r => r.json())]);
 const D = Object.values(data.destinace);
 const state = { month: null, region: 'all', open: null };
 
