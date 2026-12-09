@@ -30,7 +30,7 @@ DEST = {  # klíč: popisek, region, souřadnice (lon, lat), ISO numeric zemí k
  'brazilie': ('Brazílie', 'svet', (-46.0, -24.0), ['076'], 'Rio de Janeiro a vodopády Iguaçu'),
  'patagonie': ('Patagonie', 'svet', (-71.0, -49.5), ['032'], 'Fitz Roy, Torres del Paine a Ohňová země'),
  'kostarika': ('Kostarika a Panama', 'svet', (-82.0, 9.5), ['188', '591'], 'Národní parky, pralesy, rafting a dvě moře'),
- 'oman':     ('Omán', 'svet', (57.5, 21.5), ['512'], ''),
+ 'oman':     ('Omán', 'svet', (57.5, 21.5), ['512'], 'Pevnosti, horské kaňony a wádí, poušť a k tomu Dubaj'),
  'jordansko': ('Jordánsko', 'svet', (36.0, 30.8), ['400'], ''),
  'andalusie': ('Andalusie', 'eu', (-4.5, 37.0), ['724'], ''),
  'albanie':  ('Albánie', 'eu', (20.0, 41.2), ['008'], ''),

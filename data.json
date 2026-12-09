@@ -1113,14 +1113,27 @@
    "zeme": [
     "512"
    ],
-   "popis": "",
-   "zajezdy": [],
-   "pripravujeme": [
+   "popis": "Pevnosti, horské kaňony a wádí, poušť a k tomu Dubaj",
+   "zajezdy": [
     {
-     "nazev": "Omán",
-     "kdy": ""
+     "nazev": "Omán a Dubaj - turisticko-poznávací okruh",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/oman/oman-a-dubaj-turisticko-poznavaci-okruh",
+     "foto": "img/432.jpg",
+     "terminy": [
+      {
+       "id": "943",
+       "od": "2027-11-30",
+       "do": "2027-12-12",
+       "noci": 12,
+       "cena": 81980,
+       "puvodni": null,
+       "volno": 10
+      }
+     ]
     }
-   ]
+   ],
+   "pripravujeme": []
   },
   "jordansko": {
    "key": "jordansko",
