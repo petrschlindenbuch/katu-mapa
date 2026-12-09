@@ -145,6 +145,9 @@ for dkey, d in prev.get('destinace', {}).items():
 
 # --- výstup ---
 os.makedirs(os.path.join(ROOT, 'img'), exist_ok=True)
+# adresy, ze kterých se fotky stáhly: když se v exportu změní úvodní fotka zájezdu, stáhne se znovu
+src_path = os.path.join(ROOT, 'img', 'zdroje.json')
+photo_src = json.load(open(src_path, encoding='utf-8')) if os.path.exists(src_path) else {}
 out = {'stav': TODAY, 'destinace': {}}
 for k, (lab, reg, ll, iso, tag) in DEST.items():
     out['destinace'][k] = dict(key=k, nazev=lab, region=reg, lon=ll[0], lat=ll[1], zeme=iso, popis=tag, zajezdy=[], pripravujeme=[])
@@ -152,12 +155,15 @@ for tr in trips.values():
     foto = tr.get('foto')
     if tr.get('zid') and tr.get('img'):
         foto = f"img/{tr['zid']}.jpg"
-        if not os.path.exists(os.path.join(ROOT, foto)):
+        if not os.path.exists(os.path.join(ROOT, foto)) or photo_src.get(tr['zid'], tr['img']) != tr['img']:
             try:
                 save_photo(tr['img'], os.path.join(ROOT, foto))
+                print('FOTKA:', tr['nazev'], '–', tr['img'].rsplit('/', 1)[-1])
             except Exception as e:
                 warn.append(f'fotka se nestáhla ({tr["nazev"]}): {e}')
                 foto = None
+        if foto:
+            photo_src[tr['zid']] = tr['img']
     popis = next((v for k, v in TRIP_POPIS.items() if tr['nazev'].startswith(k)), '')
     out['destinace'][tr['dest']]['zajezdy'].append(dict(nazev=tr['nazev'], popis=popis, url=tr['url'], foto=foto,
                                                          terminy=sorted(tr['terminy'], key=lambda t: t['od'])))
@@ -176,6 +182,7 @@ for v in out['destinace'].values():
     v['zajezdy'].sort(key=lambda z: z['terminy'][0]['od'])
 
 json.dump(out, open(prev_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+json.dump(photo_src, open(src_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
 n_terms = sum(len(tr['terminy']) for tr in trips.values())
 print(f'Stav {TODAY}: {len(trips)} zájezdů, {n_terms} termínů.')
 for w in newly_sold:
