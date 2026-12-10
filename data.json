@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-09",
+ "stav": "2026-12-10",
  "destinace": {
   "island": {
    "key": "island",
@@ -126,9 +126,10 @@
        "od": "2027-07-02",
        "do": "2027-07-12",
        "noci": 10,
-       "cena": 49980,
-       "puvodni": 51980,
-       "volno": 3
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       },
       {
        "id": "856",
@@ -883,7 +884,7 @@
        "noci": 18,
        "cena": 105980,
        "puvodni": 107980,
-       "volno": 3
+       "volno": 2
       },
       {
        "id": "883",
@@ -1217,7 +1218,25 @@
     "724"
    ],
    "popis": "",
-   "zajezdy": [],
+   "zajezdy": [
+    {
+     "nazev": "La Palma - turistika a poznávání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/spanelsko/kanarske-ostrovy/la-palma-turistika-a-poznavani",
+     "foto": "img/433.jpg",
+     "terminy": [
+      {
+       "id": "944",
+       "od": "2027-11-02",
+       "do": "2027-11-10",
+       "noci": 8,
+       "cena": 45980,
+       "puvodni": 47980,
+       "volno": 18
+      }
+     ]
+    }
+   ],
    "pripravujeme": [
     {
      "nazev": "Kanárské ostrovy",
