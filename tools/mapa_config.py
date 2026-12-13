@@ -64,3 +64,8 @@ PLAN = [
 
 # krátký popis jednotlivého zájezdu (klíč = začátek názvu); uživatel 1. 12. 2026 zvolil bez popisů zájezdů
 TRIP_POPIS = {}
+
+# zájezdy, které na veřejné mapě nechceme (uzavřené skupiny); klíč = IDzajezdu z XML exportu
+VYNECHAT = {
+    '434',  # Irsko 21.–30. 5. 2027 – uzavřená skupina Ivy Nyklové (uživatel 13. 12. 2026)
+}

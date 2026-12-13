@@ -14,7 +14,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mapa_config import DEST, DEST_MATCH, PLAN, TRIP_POPIS, FIRST_DAY
+from mapa_config import DEST, DEST_MATCH, PLAN, TRIP_POPIS, FIRST_DAY, VYNECHAT
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get('STOVKA_XML_KEY', '').strip()
@@ -90,6 +90,8 @@ root = ET.fromstring(xml)
 trips, warn, auto_plan, alerts = {}, [], [], []
 exported_ids = set()  # všechny budoucí termíny v exportu, i u zájezdů, které se na mapu nedostaly
 for z in root.iter('zajezd'):
+    if z.attrib.get('IDzajezdu') in VYNECHAT:
+        continue
     name = (z.findtext('nazev') or '').strip()
     img = z.find('hotel/image')
     page, terms = None, []
