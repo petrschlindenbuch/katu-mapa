@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-13",
+ "stav": "2026-12-14",
  "destinace": {
   "island": {
    "key": "island",
@@ -196,7 +196,7 @@
        "noci": 7,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 18
+       "volno": 16
       },
       {
        "id": "906",
@@ -223,7 +223,7 @@
        "noci": 7,
        "cena": 37980,
        "puvodni": 39980,
-       "volno": 16
+       "volno": 14
       },
       {
        "id": "904",
