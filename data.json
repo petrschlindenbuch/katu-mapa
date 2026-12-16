@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-15",
+ "stav": "2026-12-16",
  "destinace": {
   "island": {
    "key": "island",
@@ -740,9 +740,10 @@
        "od": "2027-03-05",
        "do": "2027-03-21",
        "noci": 16,
-       "cena": 81980,
+       "cena": null,
        "puvodni": null,
-       "volno": 1
+       "volno": 0,
+       "vyprodano": true
       },
       {
        "id": "896",
@@ -1185,7 +1186,7 @@
    "zajezdy": [],
    "pripravujeme": [
     {
-     "nazev": "Albánie - turistika balkánským skvostem",
+     "nazev": "Albánie – turistika balkánským skvostem",
      "kdy": "červen 2027"
     }
    ]
