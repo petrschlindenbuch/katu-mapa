@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-16",
+ "stav": "2026-12-17",
  "destinace": {
   "island": {
    "key": "island",
@@ -823,7 +823,7 @@
        "noci": 11,
        "cena": 71980,
        "puvodni": null,
-       "volno": 3
+       "volno": 2
       }
      ]
     }
@@ -1183,13 +1183,26 @@
     "008"
    ],
    "popis": "",
-   "zajezdy": [],
-   "pripravujeme": [
+   "zajezdy": [
     {
-     "nazev": "Albánie – turistika balkánským skvostem",
-     "kdy": "červen 2027"
+     "nazev": "Albánie - turistika balkánským skvostem",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/albanie/albanie-turistika-balkanskym-skvostem",
+     "foto": "img/390.jpg",
+     "terminy": [
+      {
+       "id": "865",
+       "od": "2027-06-13",
+       "do": "2027-06-24",
+       "noci": 11,
+       "cena": 54990,
+       "puvodni": null,
+       "volno": 2
+      }
+     ]
     }
-   ]
+   ],
+   "pripravujeme": []
   },
   "mallorca": {
    "key": "mallorca",
