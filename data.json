@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-26",
+ "stav": "2026-12-27",
  "destinace": {
   "island": {
    "key": "island",
@@ -205,7 +205,7 @@
        "noci": 7,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 14
+       "volno": 16
       },
       {
        "id": "906",
@@ -359,7 +359,7 @@
        "noci": 9,
        "cena": 48980,
        "puvodni": 50980,
-       "volno": 5
+       "volno": 3
       },
       {
        "id": "925",
@@ -417,7 +417,7 @@
        "noci": 9,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 7
+       "volno": 3
       },
       {
        "id": "898",
@@ -466,7 +466,7 @@
        "noci": 10,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 20
+       "volno": 18
       }
      ]
     }
@@ -759,9 +759,10 @@
        "od": "2027-10-20",
        "do": "2027-11-05",
        "noci": 16,
-       "cena": 79980,
-       "puvodni": 81980,
-       "volno": 1
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       }
      ]
     }
@@ -901,9 +902,10 @@
        "od": "2027-09-21",
        "do": "2027-10-10",
        "noci": 18,
-       "cena": 105980,
-       "puvodni": 107980,
-       "volno": 1
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       }
      ]
     }
