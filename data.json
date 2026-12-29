@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-28",
+ "stav": "2026-12-29",
  "destinace": {
   "island": {
    "key": "island",
@@ -52,7 +52,7 @@
        "noci": 7,
        "cena": 59980,
        "puvodni": 61980,
-       "volno": 13
+       "volno": 15
       }
      ]
     }
@@ -165,7 +165,7 @@
        "noci": 10,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 2
+       "volno": 4
       }
      ]
     }
@@ -258,7 +258,7 @@
        "noci": 10,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 10
+       "volno": 7
       },
       {
        "id": "913",
@@ -307,7 +307,7 @@
        "noci": 14,
        "cena": 67980,
        "puvodni": 69980,
-       "volno": 13
+       "volno": 11
       },
       {
        "id": "921",
@@ -368,7 +368,7 @@
        "noci": 9,
        "cena": 49980,
        "puvodni": 51980,
-       "volno": 1
+       "volno": 3
       },
       {
        "id": "926",
@@ -417,7 +417,7 @@
        "noci": 9,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 4
+       "volno": 2
       },
       {
        "id": "898",
@@ -569,7 +569,7 @@
        "noci": 7,
        "cena": 37980,
        "puvodni": null,
-       "volno": 18
+       "volno": 20
       }
      ]
     }
@@ -594,22 +594,33 @@
      "foto": "img/405.jpg",
      "terminy": [
       {
+       "id": "951",
+       "od": "2027-07-10",
+       "do": "2027-07-20",
+       "noci": 10,
+       "cena": 42980,
+       "puvodni": 44980,
+       "volno": 20
+      },
+      {
        "id": "888",
        "od": "2027-07-24",
        "do": "2027-08-03",
        "noci": 10,
-       "cena": 42980,
-       "puvodni": 44980,
-       "volno": 1
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       },
       {
        "id": "889",
        "od": "2027-08-07",
        "do": "2027-08-17",
        "noci": 10,
-       "cena": 42980,
-       "puvodni": 44980,
-       "volno": 1
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       }
      ]
     }
@@ -759,10 +770,18 @@
        "od": "2027-10-20",
        "do": "2027-11-05",
        "noci": 16,
-       "cena": null,
-       "puvodni": null,
-       "volno": 0,
-       "vyprodano": true
+       "cena": 79980,
+       "puvodni": 81980,
+       "volno": 1
+      },
+      {
+       "id": "950",
+       "od": "2027-11-13",
+       "do": "2027-11-29",
+       "noci": 16,
+       "cena": 79980,
+       "puvodni": 81980,
+       "volno": null
       }
      ]
     }
@@ -1206,8 +1225,8 @@
        "od": "2027-06-13",
        "do": "2027-06-24",
        "noci": 11,
-       "cena": 54990,
-       "puvodni": null,
+       "cena": 52980,
+       "puvodni": 54980,
        "volno": 2
       }
      ]
@@ -1225,13 +1244,26 @@
     "724"
    ],
    "popis": "",
-   "zajezdy": [],
-   "pripravujeme": [
+   "zajezdy": [
     {
-     "nazev": "Mallorca",
-     "kdy": ""
+     "nazev": "Mallorca - turistika, poznávání a koupání",
+     "popis": "",
+     "url": "https://www.katu.cz/turisticko-poznavaci/spanelsko/mallorca/mallorca-turistika-poznavani-a-koupani",
+     "foto": "img/436.jpg",
+     "terminy": [
+      {
+       "id": "952",
+       "od": "2027-09-26",
+       "do": "2027-10-03",
+       "noci": 7,
+       "cena": 34980,
+       "puvodni": 36980,
+       "volno": 20
+      }
+     ]
     }
-   ]
+   ],
+   "pripravujeme": []
   },
   "kanary": {
    "key": "kanary",
@@ -1257,7 +1289,7 @@
        "noci": 8,
        "cena": 45980,
        "puvodni": 47980,
-       "volno": 18
+       "volno": 16
       }
      ]
     }
