@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-29",
+ "stav": "2026-12-30",
  "destinace": {
   "island": {
    "key": "island",
@@ -35,7 +35,7 @@
        "noci": 11,
        "cena": 75980,
        "puvodni": 77980,
-       "volno": 5
+       "volno": 3
       }
      ]
     },
@@ -88,7 +88,7 @@
        "noci": 10,
        "cena": 69980,
        "puvodni": 71980,
-       "volno": 12
+       "volno": 11
       },
       {
        "id": "935",
@@ -148,7 +148,7 @@
        "noci": 10,
        "cena": 49980,
        "puvodni": 51980,
-       "volno": 6
+       "volno": 3
       }
      ]
     },
@@ -165,7 +165,7 @@
        "noci": 10,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 4
+       "volno": 3
       }
      ]
     }
@@ -258,7 +258,7 @@
        "noci": 10,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 7
+       "volno": 10
       },
       {
        "id": "913",
@@ -325,7 +325,7 @@
        "noci": 13,
        "cena": 69980,
        "puvodni": 71980,
-       "volno": 11
+       "volno": 14
       }
      ]
     },
@@ -415,9 +415,10 @@
        "od": "2027-04-16",
        "do": "2027-04-25",
        "noci": 9,
-       "cena": 39980,
-       "puvodni": 41980,
-       "volno": 2
+       "cena": null,
+       "puvodni": null,
+       "volno": 0,
+       "vyprodano": true
       },
       {
        "id": "898",
@@ -426,7 +427,7 @@
        "noci": 9,
        "cena": 39980,
        "puvodni": 41980,
-       "volno": 12
+       "volno": 10
       },
       {
        "id": "899",
@@ -642,17 +643,16 @@
      "nazev": "Kapverdy - velký turistický a poznávací okruh (5 ostrovů)",
      "popis": "",
      "url": "https://www.katu.cz/turisticko-poznavaci/kapverdy/kapverdy-velky-turisticky-a-poznavaci-okruh-5-ostrovu",
-     "foto": "img/kv941.jpg",
+     "foto": "img/430.jpg",
      "terminy": [
       {
        "id": "941",
        "od": "2027-02-06",
        "do": "2027-02-21",
        "noci": 15,
-       "cena": null,
+       "cena": 111980,
        "puvodni": null,
-       "volno": 0,
-       "vyprodano": true
+       "volno": 1
       }
      ]
     }
@@ -1289,7 +1289,7 @@
        "noci": 8,
        "cena": 45980,
        "puvodni": 47980,
-       "volno": 16
+       "volno": 14
       }
      ]
     }
