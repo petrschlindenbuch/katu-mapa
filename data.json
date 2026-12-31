@@ -1,5 +1,5 @@
 {
- "stav": "2026-12-30",
+ "stav": "2026-12-31",
  "destinace": {
   "island": {
    "key": "island",
@@ -35,7 +35,7 @@
        "noci": 11,
        "cena": 75980,
        "puvodni": 77980,
-       "volno": 3
+       "volno": 1
       }
      ]
     },
@@ -148,7 +148,7 @@
        "noci": 10,
        "cena": 49980,
        "puvodni": 51980,
-       "volno": 3
+       "volno": 1
       }
      ]
     },
@@ -267,7 +267,7 @@
        "noci": 10,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 20
+       "volno": 18
       },
       {
        "id": "911",
@@ -316,7 +316,7 @@
        "noci": 13,
        "cena": 69980,
        "puvodni": 71980,
-       "volno": 14
+       "volno": 12
       },
       {
        "id": "922",
@@ -342,7 +342,7 @@
        "noci": 9,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 12
+       "volno": 10
       }
      ]
     },
@@ -467,7 +467,7 @@
        "noci": 10,
        "cena": 46980,
        "puvodni": 48980,
-       "volno": 18
+       "volno": 14
       }
      ]
     }
@@ -963,7 +963,7 @@
        "noci": 15,
        "cena": 149980,
        "puvodni": 154980,
-       "volno": 10
+       "volno": 8
       }
      ]
     }
@@ -1258,7 +1258,7 @@
        "noci": 7,
        "cena": 34980,
        "puvodni": 36980,
-       "volno": 20
+       "volno": 19
       }
      ]
     }
@@ -1289,7 +1289,7 @@
        "noci": 8,
        "cena": 45980,
        "puvodni": 47980,
-       "volno": 14
+       "volno": 12
       }
      ]
     }
